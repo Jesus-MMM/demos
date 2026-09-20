@@ -12,6 +12,8 @@
 
 static fat32_fs_t fs;
 
+static int mount_result;
+
 static uint32_t passed;
 static uint32_t failed;
 
@@ -92,8 +94,7 @@ static bool starts_with(const uint8_t *buf, const char *expected)
 
 static void test_mount(void)
 {
-    int rc = fat32_mount(&fs, ata_read_sectors, NULL, "/");
-    fs_test_report("montar FAT32 desde disco ATA", rc == 0);
+    fs_test_report("montar FAT32 desde disco ATA", mount_result == 0);
 }
 
 static void test_readdir_root(void)
@@ -154,12 +155,20 @@ static void test_missing_file(void)
     fs_test_report("fallo al abrir archivo inexistente", fd < 0);
 }
 
+/* Inicializa el VFS y monta FAT32 sobre el disco ATA. Puede ejecutarse
+   aunque las pruebas esten desactivadas (es lo que necesita el resto del
+   kernel para leer archivos, p.ej. desde las tareas de multitasking). */
+int fs_init(void)
+{
+    vfs_init();
+    mount_result = fat32_mount(&fs, ata_read_sectors, NULL, "/");
+    return mount_result;
+}
+
 int fs_test_run(void)
 {
     passed = 0;
     failed = 0;
-
-    vfs_init();
 
     serial_str("\n[FS ] ===== Iniciando pruebas del filesystem FAT32 =====\n");
     test_mount();

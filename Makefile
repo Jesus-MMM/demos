@@ -3,8 +3,14 @@ CODEDIRS = src/kernel src/drivers src/fs src/util src/gui
 
 CC = gcc
 DEPFLAGS = -MP -MD
+
+# Ejecutar la autocomprobacion del filesystem FAT32 durante el arranque.
+# Sobrescribir en la linea de comandos: `make FS_TESTS=0` (o via variable de
+# entorno). El montaje del filesystem siempre ocurre; solo cambian las pruebas.
+FS_TESTS ?= 1
+
 NOFLAGS = -nostdlib -nostdinc -fno-builtin -fno-stack-protector -nodefaultlibs -ffreestanding -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow
-CFLAGS = -m32 -Wall -Wextra -Werror -Wno-error=unused-variable -g $(foreach D, $(INCDIRS), -I$(D)) $(DEPFLAGS) $(NOFLAGS)
+CFLAGS = -m32 -Wall -Wextra -Werror -Wno-error=unused-variable -g $(foreach D, $(INCDIRS), -I$(D)) $(DEPFLAGS) $(NOFLAGS) -DFS_TESTS_ENABLED=$(FS_TESTS)
 
 LDFLAGS = -T link.ld -melf_i386
 AS = nasm

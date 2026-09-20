@@ -3,6 +3,7 @@
    a los drivers registrados en el administrador centralizado. */
 
 #include "kernel/interrupts.h"
+#include "kernel/multitasking.h"
 
 /* Instancia global del administrador de drivers, compartida con main.c */
 driver_manager_t global_driver_manager;
@@ -19,6 +20,8 @@ typedef struct __attribute__((packed)) {
     uint16_t size;
     uint32_t base;
 } idt_pointer;
+
+static task_manager_t *task_manager_ptr;
 
 void set_interrupt_descriptor_table_entry(uint8_t interrupt_number,
                                           uint16_t code_segment_selector_offset, void (*handler)(),
@@ -43,8 +46,10 @@ void set_interrupt_descriptor_table_entry(uint8_t interrupt_number,
     interrupt_descriptor_table[interrupt_number].reserved = 0;
 }
 
-void init_interrupt_manager(global_descriptor_table *gdt)
+void init_interrupt_manager(global_descriptor_table *gdt, task_manager_t *task_manager)
 {
+    task_manager_ptr = task_manager;
+
     uint16_t code_segment = gdt_get_code_selector(gdt);
     const uint8_t IDT_INTERRUPT_GATE = 0xE;
 
@@ -99,6 +104,12 @@ uint32_t handle_interrupt(uint8_t interrupt_number, uint32_t stack_pointer) // N
     driver_t *drv = driver_manager_get_driver_for_irq(&global_driver_manager, interrupt_number);
     if (drv && drv->handle_interrupt) {
         stack_pointer = drv->handle_interrupt(drv, stack_pointer);
+    }
+
+    /* Tick de reloj (IRQ0, vector 0x20): cambiar de tarea si hay varias */
+    if (interrupt_number == 0x20 && task_manager_ptr != NULL) {
+        stack_pointer =
+            (uint32_t)cpu_state_schedule(task_manager_ptr, (cpu_state_t *)stack_pointer);
     }
 
     outb(0x20, 0x20);

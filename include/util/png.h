@@ -7,7 +7,7 @@
 
 #include "types.h"
 
-#define PNG_FILE_MAX 40000    /* tamano maximo del archivo PNG en disco */
+#define PNG_FILE_MAX 40000    /* tamaño maximo del archivo PNG en disco */
 #define PNG_RAW_MAX 256200    /* output inflado maximo (320x200 RGBA + filtros) */
 #define PNG_PIXELS_MAX 64000  /* 320 * 200 */
 
@@ -16,7 +16,7 @@
    [r][g][b] en 0..63). No usa entrelazado Adam7 ni bitdepth 16 para color
    3 (paleta).
    @file:        contenido completo del archivo PNG
-   @file_size:   tamano de @file
+   @file_size:   tamaño de @file
    @dac:         paleta VGA activa
    @out_pixels:  buffer de salida (w*h indices de 8 bits)
    @out_capacity: capacidad de @out_pixels en bytes

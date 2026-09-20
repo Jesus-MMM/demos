@@ -104,11 +104,14 @@ exception_handler_table:
     exception_table_entry 0x1F
 
 int_bottom:
-    pusha
-    pushl %ds
-    pushl %es
-    pushl %fs
-    pushl %gs
+    pushl %ebp
+    pushl %edi
+    pushl %esi
+
+    pushl %edx
+    pushl %ecx
+    pushl %ebx
+    pushl %eax
 
     push %esp
     movl (interruptnumber), %eax
@@ -117,11 +120,15 @@ int_bottom:
 
     movl %eax, %esp
 
-    pop %gs
-    pop %fs
-    pop %es
-    pop %ds
-    popa
+    popl %eax
+    popl %ebx
+    popl %ecx
+    popl %edx
+
+    popl %esi
+    popl %edi
+    popl %ebp
+
     add $4, %esp
     iret
 
