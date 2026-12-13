@@ -24,51 +24,26 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Configure git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-
-      - name: Create minimal site package (pnpm)
-        run: |
-          mkdir -p site
-          cat > site/package.json << 'JSON'
-          {
-            "name": "demos-site",
-            "private": true,
-            "scripts": {
-              "build": "md2site build",
-              "dev": "md2site dev"
-            }
-          }
-          JSON
-
-      - name: Install site dependencies (pnpm)
-        run: pnpm install
-        working-directory: ./site
-
-      - name: Download latest md2site
+      - name: Download md2site binary
         run: |
           curl -fsSL -o md2site \
             https://github.com/Jesus-MMM/markdown-to-website/releases/latest/download/md2site-linux-x64
           chmod +x md2site
-          echo "CUR_VERSION=$(./md2site --version 2>&1)" >> "$GITHUB_ENV"
 
-      - name: Prepare site directory (config + docs source)
+      - name: Prepare site directory
         run: |
-          rm -rf site/docs site/dist site/.md2site-version
+          rm -rf site
+          mkdir -p site
           cp -r docs site/docs
+
+      - name: Initialize md2site project
+        run: |
+          cd site
+          ../md2site init -o .
+          cd ..
+
+      - name: Configure md2site
+        run: |
           cat > site/md2site.config.mjs << 'EOF'
           export default {
             title: "DemOs Documentacion",
@@ -76,7 +51,6 @@ jobs:
             base: "demos",
             outDir: "dist",
             docsDir: "docs",
-            dev: { port: 5173, open: true },
           };
           EOF
 
@@ -84,10 +58,9 @@ jobs:
         run: |
           cd site
           MD2SITE_BASE=/demos ../md2site build
-          echo "${{ env.CUR_VERSION }}" > .md2site-version
           cd ..
 
-      - name: Deploy to gh-pages (preserve manually edited files)
+      - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
