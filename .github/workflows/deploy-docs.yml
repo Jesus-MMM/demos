@@ -24,23 +24,37 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Fetch gh-pages templates
+        run: |
+          git fetch origin gh-pages
+
       - name: Download md2site binary
         run: |
           curl -fsSL -o md2site \
             https://github.com/Jesus-MMM/markdown-to-website/releases/latest/download/md2site-linux-x64
           chmod +x md2site
 
-      - name: Prepare site directory
+      - name: Prepare site directory (docs + templates from gh-pages)
         run: |
           rm -rf site
           mkdir -p site
           cp -r docs site/docs
+
+          # Extraer solo los templates custom de la rama gh-pages
+          mkdir -p site/templates
+          git archive origin/gh-pages site/templates | tar -x -C site/
 
       - name: Initialize md2site project
         run: |
           cd site
           ../md2site init -o .
           cd ..
+
+      - name: Restore custom templates (overwrite md2site defaults)
+        run: |
+          # Los templates ya están en site/templates/ desde gh-pages;
+          # md2site init no los sobrescribe si ya existen.
+          ls -la site/templates/
 
       - name: Configure md2site
         run: |
