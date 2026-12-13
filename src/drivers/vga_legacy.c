@@ -9,8 +9,8 @@ void write_letter_to_buffer(uint8_t letter, uint16_t row, uint16_t col, uint8_t 
 {
     volatile uint16_t *framebuffer = (volatile uint16_t *)FRAMEBUFFER;
 
-    uint16_t attribute = (bg_color << 4) | (fg_color & 0x0F);
-    uint16_t character_with_attribute = (attribute << 8) | (letter & 0x00FF);
+    uint16_t attribute = ((uint32_t)bg_color << 4U) | ((uint32_t)fg_color & 0x0FU);
+    uint16_t character_with_attribute = ((uint32_t)attribute << 8U) | ((uint32_t)letter & 0x00FFU);
 
     uint16_t position = (row * 80) + col;
     // NOLINTNEXTLINE(clang-analyzer-core.FixedAddressDereference)
@@ -19,8 +19,8 @@ void write_letter_to_buffer(uint8_t letter, uint16_t row, uint16_t col, uint8_t 
 
 void move_cursor(uint16_t pos)
 {
-    uint16_t pos_low_byte = pos & 0x00FF;
-    uint16_t pos_high_byte = (pos >> 8) & 0x00FF;
+    uint16_t pos_low_byte = pos & 0x00FFU;
+    uint16_t pos_high_byte = ((uint32_t)pos >> 8U) & 0x00FFU;
 
     outb(CRTC_CMD_PORT, CURSOR_POS_HIGH_BYTE_CMD);
     outb(CRTC_DATA_PORT, pos_high_byte);
@@ -31,8 +31,8 @@ void move_cursor(uint16_t pos)
 void scroll(uint16_t row)
 {
     uint16_t pos = 80 * row;
-    uint16_t pos_low_byte = pos & 0x00FF;
-    uint16_t pos_high_byte = (pos >> 8) & 0x00FF;
+    uint16_t pos_low_byte = pos & 0x00FFU;
+    uint16_t pos_high_byte = ((uint32_t)pos >> 8U) & 0x00FFU;
 
     outb(CRTC_CMD_PORT, SCREEN_START_POS_HIGH_BYTE_CMD);
     outb(CRTC_DATA_PORT, pos_high_byte);
@@ -56,7 +56,7 @@ void write_to_screen(const char *buf, uint16_t len)
 void print_byte(const uint8_t *pbyte, uint32_t pos)
 {
     for (int16_t bit = 0; bit < 8; bit++) {
-        uint8_t mask = (uint8_t)0x1 << (7 - bit);
+        uint8_t mask = (uint8_t)(0x1U << (7U - bit));
         if (*pbyte & mask) {
             write_letter_to_screen('1', pos + bit);
         } else {
@@ -82,13 +82,13 @@ void style_cursor(CursorStyle cstyle)
     case DISABLE:
         outb(CRTC_CMD_PORT, CURSOR_STYLE_START_CMD);
         start = inb(CRTC_DATA_PORT);
-        outb(CRTC_DATA_PORT, start | 0x20);
+        outb(CRTC_DATA_PORT, start | 0x20U);
         break;
 
     case ENABLE:
         outb(CRTC_CMD_PORT, CURSOR_STYLE_START_CMD);
         start = inb(CRTC_DATA_PORT);
-        outb(CRTC_DATA_PORT, start & 0xBF);
+        outb(CRTC_DATA_PORT, start & 0xBFU);
         break;
 
     default:

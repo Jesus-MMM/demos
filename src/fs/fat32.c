@@ -15,12 +15,12 @@ static uint8_t rd8(const uint8_t *p)
 
 static uint16_t rd16(const uint8_t *p)
 {
-    return (uint16_t)(p[0] | (p[1] << 8));
+    return (uint16_t)((uint32_t)p[0] | ((uint32_t)p[1] << 8U));
 }
 
 static uint32_t rd32(const uint8_t *p)
 {
-    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+    return ((uint32_t)p[0]) | (((uint32_t)p[1]) << 8U) | (((uint32_t)p[2]) << 16U) | (((uint32_t)p[3]) << 24U);
 }
 
 typedef struct {
@@ -72,7 +72,7 @@ static int32_t fat32_fat_entry(fat32_fs_t *fs, uint32_t cluster)
         if (fat32_read_sector(fs, fat_sector + 1, next) < 0) {
             return -3;
         }
-        value = rd32(sector + in_sector) | (rd16(next) << 24);
+        value = rd32(sector + in_sector) | ((uint32_t)rd16(next) << 24U);
     } else {
         value = rd32(sector + in_sector);
     }
@@ -218,7 +218,7 @@ static void fat32_short_name(const uint8_t *name11, char *out)
 /* Determina el primer cluster de un archivo a partir de su entrada. */
 static uint32_t fat32_entry_cluster(const fat32_dir_entry *e)
 {
-    return ((uint32_t)e->first_cluster_high << 16) | e->first_cluster_low;
+    return ((uint32_t)e->first_cluster_high << 16U) | (uint32_t)e->first_cluster_low;
 }
 
 /* Compara dos nombres ASCII sin distinguir mayusculas/minusculas,
@@ -528,7 +528,7 @@ static int fat32_ops_readdir(void *fs_ptr, vfs_node_t *dir_node, uint32_t index,
         /* Nombre estatico por entrada (basta para esta demo). */
         static char names[16][VFS_NAME_MAX];
         static uint32_t counter = 0;
-        uint32_t slot = (counter++) & 15;
+        uint32_t slot = (counter++) & 15U;
         fat32_short_name(entry.name, names[slot]);
         out->name = names[slot];
         return 0;

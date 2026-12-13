@@ -24,7 +24,7 @@ void desktop_init(desktop_t *desktop, graphic_context_t *gc)
     (void)gc;
 }
 
-void desktop_set_background(desktop_t *desktop, const uint8_t *pixels, uint32_t w, uint32_t h)
+void desktop_set_background(desktop_t *desktop, const uint8_t *pixels, uint32_t w, uint32_t h) // NOLINT(bugprone-easily-swappable-parameters)
 {
     desktop->background = pixels;
     desktop->background_w = w;
@@ -85,7 +85,7 @@ void desktop_on_mouse_move(int8_t x_offset, int8_t y_offset, void *data)
     desktop->mouse_y = new_mouse_y;
 }
 
-void desktop_on_mouse_button(uint8_t button, int8_t x, int8_t y, bool pressed, void *data)
+void desktop_on_mouse_button(uint8_t button, int8_t x, int8_t y, bool pressed, void *data) // NOLINT(bugprone-easily-swappable-parameters)
 {
     desktop_t *desktop = (desktop_t *)data;
     (void)x;

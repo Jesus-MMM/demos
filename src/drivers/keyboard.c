@@ -12,25 +12,25 @@ static void keyboard_activate(driver_t *self)
 {
     keyboard_driver_t *kb = (keyboard_driver_t *)self;
 
-    while (inb(KB_COMMAND_PORT) & 0x1) {
+    while (inb(KB_COMMAND_PORT) & 0x1U) {
         inb(KB_DATA_PORT);
     }
 
-    outb(KB_COMMAND_PORT, 0xAE);
+    outb(KB_COMMAND_PORT, 0xAEU);
 
-    while (inb(KB_COMMAND_PORT) & 0x2) {
+    while (inb(KB_COMMAND_PORT) & 0x2U) {
     }
-    outb(KB_COMMAND_PORT, 0x20);
-    while (!(inb(KB_COMMAND_PORT) & 0x1)) {
+    outb(KB_COMMAND_PORT, 0x20U);
+    while (!(inb(KB_COMMAND_PORT) & 0x1U)) {
     }
-    uint8_t status = (inb(KB_DATA_PORT) | 1) & ~0x10;
-    while (inb(KB_COMMAND_PORT) & 0x2) {
+    uint8_t status = (uint8_t)((inb(KB_DATA_PORT) | 1U) & ~0x10U);
+    while (inb(KB_COMMAND_PORT) & 0x2U) {
     }
-    outb(KB_COMMAND_PORT, 0x60);
-    while (inb(KB_COMMAND_PORT) & 0x2) {
+    outb(KB_COMMAND_PORT, 0x60U);
+    while (inb(KB_COMMAND_PORT) & 0x2U) {
     }
     outb(KB_DATA_PORT, status);
-    while (inb(KB_COMMAND_PORT) & 0x2) {
+    while (inb(KB_COMMAND_PORT) & 0x2U) {
     }
     outb(KB_DATA_PORT, 0xF4);
 

@@ -29,7 +29,8 @@ static inline uint8_t inb(uint16_t port)
 /** outl - Escribe un word (32 bits) en un puerto de E/S.
  * @port:  direccion del puerto (16 bits)
  * @value: word a escribir (32 bits) */
-static inline void outl(uint16_t port, uint32_t value)
+static inline void outl(uint16_t port, // NOLINT(bugprone-easily-swappable-parameters)
+                        uint32_t value)
 {
     __asm__ volatile("outl %0, %1" : : "a"(value), "Nd"(port));
 }

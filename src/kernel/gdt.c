@@ -51,36 +51,37 @@ void init_segment_descriptor(SegmentDescriptor *sd,
     if (limit <= 65536) {
         sd->flags_and_limit_high = 0x40;
     } else {
-        if ((limit & 0xFFF) != 0xFFF) {
-            limit = (limit >> 12) - 1;
+        if ((limit & 0xFFFU) != 0xFFFU) {
+            limit = (limit >> 12U) - 1;
         } else {
-            limit = limit >> 12;
+            limit = limit >> 12U;
         }
 
         sd->flags_and_limit_high = 0xC0;
     }
 
-    sd->limit_low = limit & 0xFFFF;
-    sd->flags_and_limit_high |= (limit >> 16) & 0xF;
+    sd->limit_low = limit & 0xFFFFU;
+    sd->flags_and_limit_high |= (limit >> 16U) & 0xFU;
 
-    sd->base_low = base & 0xFFFF;
-    sd->base_mid = (base >> 16) & 0xFF;
-    sd->base_high = (base >> 24) & 0xFF;
+    sd->base_low = base & 0xFFFFU;
+    sd->base_mid = (base >> 16U) & 0xFFU;
+    sd->base_high = (base >> 24U) & 0xFFU;
 
     sd->access_byte = type;
 }
 
 uint32_t segment_descriptor_get_base(SegmentDescriptor *sd)
 {
-    return ((uint32_t)sd->base_high << 24) | ((uint32_t)sd->base_mid << 16) | sd->base_low;
+    return ((uint32_t)sd->base_high << 24U) | ((uint32_t)sd->base_mid << 16U) |
+           (uint32_t)sd->base_low;
 }
 
 uint32_t segment_descriptor_get_limit(SegmentDescriptor *sd)
 {
-    uint32_t limit = ((uint32_t)(sd->flags_and_limit_high & 0xF) << 16) | sd->limit_low;
+    uint32_t limit = ((uint32_t)(sd->flags_and_limit_high & 0xFU) << 16U) | sd->limit_low;
 
-    if ((sd->flags_and_limit_high & 0xC0) == 0xC0) {
-        limit = (limit << 12) | 0xFFF;
+    if ((sd->flags_and_limit_high & 0xC0U) == 0xC0U) {
+        limit = (limit << 12U) | 0xFFFU;
     }
 
     return limit;

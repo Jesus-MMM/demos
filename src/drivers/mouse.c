@@ -17,25 +17,25 @@ static void mouse_activate(driver_t *self)
     ms->x = 40;
     ms->y = 12;
 
-    while (inb(MS_COMMAND_PORT) & 0x1) {
+    while (inb(MS_COMMAND_PORT) & 0x1U) {
         inb(MS_DATA_PORT);
     }
 
-    outb(MS_COMMAND_PORT, 0xA8);
+    outb(MS_COMMAND_PORT, 0xA8U);
 
-    outb(MS_COMMAND_PORT, 0x20);
-    while (!(inb(MS_COMMAND_PORT) & 0x1)) {
+    outb(MS_COMMAND_PORT, 0x20U);
+    while (!(inb(MS_COMMAND_PORT) & 0x1U)) {
     }
-    uint8_t status = (inb(MS_DATA_PORT) | 2);
-    outb(MS_COMMAND_PORT, 0x60);
-    while (inb(MS_COMMAND_PORT) & 0x2) {
+    uint8_t status = (uint8_t)(inb(MS_DATA_PORT) | 2U);
+    outb(MS_COMMAND_PORT, 0x60U);
+    while (inb(MS_COMMAND_PORT) & 0x2U) {
     }
     outb(MS_DATA_PORT, status);
 
-    outb(MS_COMMAND_PORT, 0xD4);
-    while (inb(MS_COMMAND_PORT) & 0x2) {
+    outb(MS_COMMAND_PORT, 0xD4U);
+    while (inb(MS_COMMAND_PORT) & 0x2U) {
     }
-    outb(MS_DATA_PORT, 0xF4);
+    outb(MS_DATA_PORT, 0xF4U);
 
     active_mouse = ms;
 
@@ -59,25 +59,21 @@ static uint32_t mouse_handle_interrupt(driver_t *self, uint32_t esp)
     mouse_driver_t *ms = (mouse_driver_t *)self;
 
     uint8_t status = inb(MS_COMMAND_PORT);
-    if (!(status & 0x20)) {
+    if (!(status & 0x20U)) {
         return esp;
     }
 
     ms->buffer[ms->offset] = inb(MS_DATA_PORT);
     ms->offset = (ms->offset + 1) % 3;
 
-    if (ms->offset == 0) {
-        if (ms->on_mouse_move) {
-            ms->on_mouse_move((int8_t)ms->buffer[1], (int8_t)ms->buffer[2], ms->handler_data);
-        }
+    if (ms->offset == 0 && ms->on_mouse_move) {
+        ms->on_mouse_move((int8_t)ms->buffer[1], (int8_t)ms->buffer[2], ms->handler_data);
     }
 
     for (uint8_t i = 0; i < 3; i++) {
-        if ((ms->buffer[0] & (0x01 << i)) != (ms->buttons & (0x01 << i))) {
-            if (ms->on_mouse_button) {
-                bool pressed = (ms->buffer[0] & (0x01 << i)) != 0;
-                ms->on_mouse_button(i, ms->x, ms->y, pressed, ms->handler_data);
-            }
+        if ((ms->buffer[0] & (0x01U << i)) != (ms->buttons & (0x01U << i)) && ms->on_mouse_button) {
+            bool pressed = (ms->buffer[0] & (0x01U << i)) != 0;
+            ms->on_mouse_button(i, ms->x, ms->y, pressed, ms->handler_data);
         }
     }
     ms->buttons = ms->buffer[0];
@@ -108,11 +104,13 @@ void mouse_driver_init(mouse_driver_t *drv, on_mouse_move_fn on_move, void *data
 void mouse_default_on_move(int8_t x_offset, int8_t y_offset, void *data)
 {
     mouse_driver_t *ms = (mouse_driver_t *)data;
-    static uint16_t *video_memory = (uint16_t *)0xB8000;
+    static uint16_t *video_memory = (uint16_t *)0xB8000; // NOLINT(clang-analyzer-optin.core.FixedAddressDereference)
 
-    video_memory[(80 * ms->y) + ms->x] = (video_memory[(80 * ms->y) + ms->x] & 0xF000) >> 4 |
-                                         (video_memory[(80 * ms->y) + ms->x] & 0x0F00) << 4 |
-                                         (video_memory[(80 * ms->y) + ms->x] & 0x00FF);
+    // NOLINTBEGIN(clang-analyzer-optin.core.FixedAddressDereference)
+    video_memory[(80 * ms->y) + ms->x] = (video_memory[(80 * ms->y) + ms->x] & 0xF000U) >> 4U |
+                                         (video_memory[(80 * ms->y) + ms->x] & 0x0F00U) << 4U |
+                                         (video_memory[(80 * ms->y) + ms->x] & 0x00FFU);
+    // NOLINTEND(clang-analyzer-optin.core.FixedAddressDereference)
 
     ms->x = (int8_t)(ms->x + x_offset);
     if (ms->x < 0) {
@@ -130,7 +128,9 @@ void mouse_default_on_move(int8_t x_offset, int8_t y_offset, void *data)
         ms->y = 24;
     }
 
-    video_memory[(80 * ms->y) + ms->x] = (video_memory[(80 * ms->y) + ms->x] & 0xF000) >> 4 |
-                                         (video_memory[(80 * ms->y) + ms->x] & 0x0F00) << 4 |
-                                         (video_memory[(80 * ms->y) + ms->x] & 0x00FF);
+    // NOLINTBEGIN(clang-analyzer-optin.core.FixedAddressDereference)
+    video_memory[(80 * ms->y) + ms->x] = (video_memory[(80 * ms->y) + ms->x] & 0xF000U) >> 4U |
+                                         (video_memory[(80 * ms->y) + ms->x] & 0x0F00U) << 4U |
+                                         (video_memory[(80 * ms->y) + ms->x] & 0x00FFU);
+    // NOLINTEND(clang-analyzer-optin.core.FixedAddressDereference)
 }

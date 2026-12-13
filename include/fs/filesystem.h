@@ -55,22 +55,22 @@ typedef struct {
 } __attribute__((packed)) fat32_dir_entry;
 
 /* Atributos de una entrada de directorio. */
-#define FAT32_ATTR_READ_ONLY 0x01
-#define FAT32_ATTR_HIDDEN 0x02
-#define FAT32_ATTR_SYSTEM 0x04
-#define FAT32_ATTR_VOLUME_ID 0x08
-#define FAT32_ATTR_DIRECTORY 0x10
-#define FAT32_ATTR_ARCHIVE 0x20
-#define FAT32_ATTR_LFN (0x0F)
+#define FAT32_ATTR_READ_ONLY 0x01U
+#define FAT32_ATTR_HIDDEN 0x02U
+#define FAT32_ATTR_SYSTEM 0x04U
+#define FAT32_ATTR_VOLUME_ID 0x08U
+#define FAT32_ATTR_DIRECTORY 0x10U
+#define FAT32_ATTR_ARCHIVE 0x20U
+#define FAT32_ATTR_LFN (0x0FU)
 #define FAT32_ATTR_LONG_NAME                                                                       \
     (FAT32_ATTR_READ_ONLY | FAT32_ATTR_HIDDEN | FAT32_ATTR_SYSTEM | FAT32_ATTR_VOLUME_ID)
 
 /* Marcadores de la tabla FAT. */
-#define FAT32_EOC 0x0FFFFFF8
-#define FAT32_EOC_MASK 0x0FFFFFFF
-#define FAT32_BAD_CLUSTER 0x0FFFFFF7
-#define FAT32_FREE 0x00000000
-#define FAT32_RESERVED 0x0FFFFFFF
+#define FAT32_EOC 0x0FFFFFF8U
+#define FAT32_EOC_MASK 0x0FFFFFFFU
+#define FAT32_BAD_CLUSTER 0x0FFFFFF7U
+#define FAT32_FREE 0x00000000U
+#define FAT32_RESERVED 0x0FFFFFFFU
 
 /* Valor del primer cluster (root = 2 en FAT32). */
 #define FAT32_FIRST_CLUSTER 2

@@ -1,6 +1,6 @@
 #include "gui/widget.h"
 
-void widget_on_mouse_down_default(widget_t *self, int32_t x, int32_t y, uint8_t button)
+void widget_on_mouse_down_default(widget_t *self, int32_t x, int32_t y, uint8_t button) // NOLINT(bugprone-easily-swappable-parameters)
 {
     (void)x;
     (void)y;
@@ -10,7 +10,7 @@ void widget_on_mouse_down_default(widget_t *self, int32_t x, int32_t y, uint8_t 
     }
 }
 
-void widget_on_mouse_up_default(widget_t *self, int32_t x, int32_t y, uint8_t button)
+void widget_on_mouse_up_default(widget_t *self, int32_t x, int32_t y, uint8_t button) // NOLINT(bugprone-easily-swappable-parameters)
 {
     (void)self;
     (void)x;
@@ -18,7 +18,7 @@ void widget_on_mouse_up_default(widget_t *self, int32_t x, int32_t y, uint8_t bu
     (void)button;
 }
 
-void widget_on_mouse_move_default(widget_t *self, int32_t oldx, int32_t oldy, int32_t newx,
+void widget_on_mouse_move_default(widget_t *self, int32_t oldx, int32_t oldy, int32_t newx, // NOLINT(bugprone-easily-swappable-parameters)
                                   int32_t newy)
 {
     (void)self;
@@ -40,7 +40,9 @@ void widget_on_key_up_default(widget_t *self, char c)
     (void)c;
 }
 
-void widget_init(widget_t *widget, widget_t *parent, int32_t x, int32_t y, int32_t w, int32_t h,
+void widget_init(widget_t *widget, widget_t *parent, int32_t x, // NOLINT(bugprone-easily-swappable-parameters)
+                 int32_t y, // NOLINT(bugprone-easily-swappable-parameters)
+                 int32_t w, int32_t h, // NOLINT(bugprone-easily-swappable-parameters)
                  uint8_t color) // NOLINT(bugprone-easily-swappable-parameters)
 {
     widget->parent = parent;

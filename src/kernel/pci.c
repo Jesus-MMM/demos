@@ -6,8 +6,8 @@
 
 uint32_t pci_read(uint16_t bus, uint16_t device, uint16_t funtion, uint32_t register_offset)
 {
-    uint32_t id = (0x1 << 31) | ((bus & 0xFF) << 16) | ((device & 0x1F) << 11) |
-                  ((funtion & 0x07) << 8) | (register_offset & 0xFC);
+    uint32_t id = (0x1U << 31U) | ((bus & 0xFFU) << 16U) | ((device & 0x1FU) << 11U) |
+                  ((funtion & 0x07U) << 8U) | (register_offset & 0xFCU);
 
     outl(PCI_COMMAND_PORT, id);
 
@@ -20,8 +20,8 @@ uint32_t pci_write(uint16_t bus, uint16_t device, uint16_t funtion,
                    uint32_t register_offset, // NOLINT(bugprone-easily-swappable-parameters)
                    uint32_t value)
 {
-    uint32_t id = (0x1 << 31) | ((bus & 0xFF) << 16) | ((device & 0x1F) << 11) |
-                  ((funtion & 0x07) << 8) | (register_offset & 0xFC);
+    uint32_t id = (0x1U << 31U) | ((bus & 0xFFU) << 16U) | ((device & 0x1FU) << 11U) |
+                  ((funtion & 0x07U) << 8U) | (register_offset & 0xFCU);
 
     outl(PCI_COMMAND_PORT, id);
     outl(PCI_DATA_PORT, value);
@@ -31,7 +31,7 @@ uint32_t pci_write(uint16_t bus, uint16_t device, uint16_t funtion,
 
 bool device_has_functions(uint32_t bus, uint16_t device)
 {
-    return (pci_read(bus, device, 0, 0x0E) & (1 << 7)) != 0;
+    return (pci_read(bus, device, 0, 0x0E) & (1U << 7U)) != 0;
 }
 
 static void select_drivers_for_function(uint16_t bus, uint16_t device, uint16_t function,
@@ -99,14 +99,14 @@ void get_address_register(uint16_t bus, uint16_t device, uint16_t funtion,
     out->size = 0;
     out->prefetchable = false;
 
-    uint32_t header_type = pci_read(bus, device, funtion, 0x0E) & 0x7F;
+    uint32_t header_type = pci_read(bus, device, funtion, 0x0E) & 0x7FU;
     uint32_t max_bars = 6 - (4 * header_type);
     if (bar >= max_bars) {
         return;
     }
 
     uint32_t bar_value = pci_read(bus, device, funtion, 0x10 + (4 * bar));
-    out->type = (bar_value & 0x1) ? input_output : memory_mapping;
+    out->type = (bar_value & 0x1U) ? input_output : memory_mapping;
 
     if (out->type == memory_mapping) {
         /* TODO: report BAR size for 32-bit (case 0), 20-bit (case 1) and
@@ -121,32 +121,12 @@ driver_t *get_driver(pci_device_descriptor *device)
 {
     driver_t *driver = (driver_t *)0;
 
-    switch (device->vendor_id) {
-    case 0x1022: /* AMD */
-        switch (device->device_id) {
-        case 0x2000: /* am79c973 */
-            serial_write_string(COM1_BASE_ADDRESS, "[PCI] AMD am79c973 ", 19);
-            break;
-        default:
-            break;
-        }
-        break;
-    default: /* Intel (0x8086) and others: no driver yet */
-        break;
+    if (device->vendor_id == 0x1022 && device->device_id == 0x2000) { /* AMD am79c973 */
+        serial_write_string(COM1_BASE_ADDRESS, "[PCI] AMD am79c973 ", 19);
     }
 
-    switch (device->class_id) {
-    case 0x03: /* graphics */
-        switch (device->sub_class_id) {
-        case 0x00: /* VGA */
-            serial_write_string(COM1_BASE_ADDRESS, "[PCI] VGA ", 10);
-            break;
-        default:
-            break;
-        }
-        break;
-    default:
-        break;
+    if (device->class_id == 0x03 && device->sub_class_id == 0x00) { /* graphics VGA */
+        serial_write_string(COM1_BASE_ADDRESS, "[PCI] VGA ", 10);
     }
 
     return driver;

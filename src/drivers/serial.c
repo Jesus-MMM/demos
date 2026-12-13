@@ -12,9 +12,9 @@ void serial_init(uint16_t com)
     uint16_t divisor = 1;
     outb(SERIAL_LINE_CMD_PORT(com), 0x80); // DLAB de 1
     outb(SERIAL_DATA_PORT(com),
-         divisor & 0x00FF); // enviar el byte menos signficativo de la division
+         (uint32_t)divisor & 0x00FFU); // enviar el byte menos signficativo de la division
     outb(SERIAL_DATA_PORT(com) + 1,
-         (divisor >> 8) & 0x00FF); // enviar el byte mas significativo de la division
+         ((uint32_t)divisor >> 8U) & 0x00FFU); // enviar el byte mas significativo de la division
 
     // configurar LINE 8N1
     outb(SERIAL_LINE_CMD_PORT(com), 0x03);
@@ -39,10 +39,10 @@ void serial_write_string(uint16_t com, const char *buffer, uint32_t len)
 
 void serial_write_hex16(uint16_t com, uint16_t value)
 {
-    serial_write(com, hex_chars[(value >> 12) & 0xF]);
-    serial_write(com, hex_chars[(value >> 8) & 0xF]);
-    serial_write(com, hex_chars[(value >> 4) & 0xF]);
-    serial_write(com, hex_chars[value & 0xF]);
+    serial_write(com, hex_chars[((uint32_t)value >> 12U) & 0xFU]);
+    serial_write(com, hex_chars[((uint32_t)value >> 8U) & 0xFU]);
+    serial_write(com, hex_chars[((uint32_t)value >> 4U) & 0xFU]);
+    serial_write(com, hex_chars[(uint32_t)value & 0xFU]);
 }
 
 void serial_write_u8(uint16_t com, uint8_t value)
@@ -65,10 +65,10 @@ char serial_read(uint16_t com)
 
 int8_t is_transmition_buffer_empty(uint16_t com)
 {
-    return (int8_t)((inb(SERIAL_LINE_STATUS_PORT(com)) & 0x20) == 0x20);
+    return (int8_t)((inb(SERIAL_LINE_STATUS_PORT(com)) & 0x20U) == 0x20U);
 }
 
 int8_t is_data_received(uint16_t com)
 {
-    return (int8_t)((inb(SERIAL_LINE_STATUS_PORT(com)) & 0x01) == 0x01);
+    return (int8_t)((inb(SERIAL_LINE_STATUS_PORT(com)) & 0x01U) == 0x01U);
 }

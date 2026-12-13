@@ -8,7 +8,7 @@
 /* Puerto del controlador de atributos: lectura aqui da el estado del
    vertical retrace en el bit 3 (1 = retrace en curso). */
 #define VGA_STATUS_PORT 0x3DA
-#define VGA_STATUS_VRETRACE 0x08
+#define VGA_STATUS_VRETRACE 0x08U
 
 static const graphic_context_t *current_gc = NULL;
 
@@ -25,7 +25,9 @@ static void default_put_pixel(uint32_t x, uint32_t y, uint8_t color)
     back_buffer[(SCREEN_WIDTH * y) + x] = color;
 }
 
-static void default_fill_rectangle(uint32_t x, uint32_t y, uint32_t w, uint32_t h, uint8_t color)
+static void default_fill_rectangle(uint32_t x, uint32_t y, // NOLINT(bugprone-easily-swappable-parameters)
+                                   uint32_t w, uint32_t h, // NOLINT(bugprone-easily-swappable-parameters)
+                                   uint8_t color)
 {
     for (uint32_t Y = y; Y < y + h; Y++) {
         for (uint32_t X = x; X < x + w; X++) {
@@ -38,13 +40,13 @@ static void default_fill_rectangle(uint32_t x, uint32_t y, uint32_t w, uint32_t 
 static void wait_for_vsync(void)
 {
     /* Si hay un retrace en curso, esperar a que termine. */
-    while ((inb(VGA_STATUS_PORT) & VGA_STATUS_VRETRACE) != 0) {
+    while ((uint32_t)inb(VGA_STATUS_PORT) & VGA_STATUS_VRETRACE) {
     }
     /* Esperar al siguiente inicio de retrace (periodo fuera de retrace). */
-    while ((inb(VGA_STATUS_PORT) & VGA_STATUS_VRETRACE) == 0) {
+    while (!((uint32_t)inb(VGA_STATUS_PORT) & VGA_STATUS_VRETRACE)) {
     }
     /* Dejar pasar un tick para copiar durante el retrace. */
-    while ((inb(VGA_STATUS_PORT) & VGA_STATUS_VRETRACE) != 0) {
+    while ((uint32_t)inb(VGA_STATUS_PORT) & VGA_STATUS_VRETRACE) {
     }
 }
 
@@ -79,8 +81,9 @@ void graphic_context_fill_rectangle(graphic_context_t *gc, uint32_t x, uint32_t 
     }
 }
 
-void graphic_context_blit_image(graphic_context_t *gc, uint32_t x, uint32_t y, uint32_t w,
-                                uint32_t h, const uint8_t *pixels)
+void graphic_context_blit_image(graphic_context_t *gc, uint32_t x, uint32_t y, // NOLINT(bugprone-easily-swappable-parameters)
+                                uint32_t w, uint32_t h, // NOLINT(bugprone-easily-swappable-parameters)
+                                const uint8_t *pixels)
 {
     (void)gc;
     if (pixels == NULL || w == 0 || h == 0) {

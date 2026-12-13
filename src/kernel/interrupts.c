@@ -29,19 +29,20 @@ void set_interrupt_descriptor_table_entry(uint8_t interrupt_number,
                                           uint8_t descriptor_type)
 {
 
-    const uint8_t IDT_DESC_PRESENT = 0x80;
+    const uint8_t IDT_DESC_PRESENT = 0x80U;
 
     interrupt_descriptor_table[interrupt_number].handler_address_low_bits =
-        ((uint32_t)handler) & 0xFFFF;
+        ((uint32_t)handler) & 0xFFFFU;
 
     interrupt_descriptor_table[interrupt_number].handler_address_high_bits =
-        ((uint32_t)handler >> 16) & 0xFFFF;
+        ((uint32_t)handler >> 16U) & 0xFFFFU;
 
     interrupt_descriptor_table[interrupt_number].gdt_code_segment_selector =
         code_segment_selector_offset;
 
     interrupt_descriptor_table[interrupt_number].access =
-        IDT_DESC_PRESENT | descriptor_type | ((descriptor_privilege_level & 3) << 5);
+        (uint8_t)((uint32_t)IDT_DESC_PRESENT | (uint32_t)descriptor_type |
+                  ((uint32_t)(descriptor_privilege_level & 3U) << 5U));
 
     interrupt_descriptor_table[interrupt_number].reserved = 0;
 }
@@ -109,7 +110,8 @@ uint32_t handle_interrupt(uint8_t interrupt_number, uint32_t stack_pointer) // N
     /* Tick de reloj (IRQ0, vector 0x20): cambiar de tarea si hay varias */
     if (interrupt_number == 0x20 && task_manager_ptr != NULL) {
         stack_pointer =
-            (uint32_t)cpu_state_schedule(task_manager_ptr, (cpu_state_t *)stack_pointer);
+            (uint32_t)cpu_state_schedule(task_manager_ptr,
+                                         (cpu_state_t *)(uintptr_t)stack_pointer); // NOLINT(performance-no-int-to-ptr)
     }
 
     outb(0x20, 0x20);

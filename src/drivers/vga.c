@@ -8,7 +8,7 @@ void init_vga()
 void vga_write_registers(uint8_t *registers)
 {
     // misc
-    outb(MISC_PORT, *(registers)++);
+    outb(MISC_PORT, *registers++);
 
     // sequencer
     for (uint8_t i = 0; i < 5; i++) {
@@ -18,9 +18,9 @@ void vga_write_registers(uint8_t *registers)
 
     // crtc
     outb(CRTC_INDEX_PORT, 0x03);
-    outb(CRTC_DATA_PORT, inb(CRTC_DATA_PORT) | 0x80);
+    outb(CRTC_DATA_PORT, inb(CRTC_DATA_PORT) | 0x80U);
     outb(CRTC_INDEX_PORT, 0x11);
-    outb(CRTC_DATA_PORT, inb(CRTC_DATA_PORT) & ~0x80);
+    outb(CRTC_DATA_PORT, inb(CRTC_DATA_PORT) & ~0x80U);
 
     for (uint8_t i = 0; i < 25; i++) {
         outb(CRTC_INDEX_PORT, i);
@@ -55,7 +55,7 @@ uint8_t *vga_get_framebuffer_segment()
     }
 
     outb(GRAFIC_CONTROLLER_INDEX_PORT, 0x06);
-    uint8_t segment_number = ((inb(GRAFIC_CONTROLLER_DATA_PORT) >> 2) & 0x03);
+    uint8_t segment_number = ((uint32_t)inb(GRAFIC_CONTROLLER_DATA_PORT) >> 2U) & 0x03U;
 
     switch (segment_number) {
     default:
@@ -101,7 +101,7 @@ bool vga_set_mode(uint32_t width, uint32_t height, uint32_t color_depth)
         0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x05, 0x0F, 0xFF,
         /* AC */
         0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E,
-        0x0F, 0x41, 0x00, 0x0F, 0x00, 0x00};
+        0x0F, 0x41, 0x00, 0x0F, 0x00, 0x00,};
 
     vga_write_registers(mode_320_200_256);
 
@@ -121,16 +121,19 @@ void vga_read_palette(uint8_t (*dac)[3])
     }
 }
 
-void vga_write_pixel(int32_t x, int32_t y, uint8_t color)
+void vga_write_pixel(int32_t x, int32_t y, // NOLINT(bugprone-easily-swappable-parameters)
+                     uint8_t color)
 {
     if (x < 0 || 320 <= x || y < 0 || 200 <= y) {
         return;
     }
-    uint8_t *pixel_address = vga_get_framebuffer_segment() + (320 * y) + x;
-    *pixel_address = color;
+    uint8_t *pixel_address = vga_get_framebuffer_segment() + (320 * y) + x; // NOLINT(clang-analyzer-optin.core.FixedAddressDereference)
+    *pixel_address = color; // NOLINT(clang-analyzer-optin.core.FixedAddressDereference)
 }
 
-void vga_fill_rectangle(int32_t x, int32_t y, uint32_t w, uint32_t h, uint8_t color)
+void vga_fill_rectangle(int32_t x, int32_t y, // NOLINT(bugprone-easily-swappable-parameters)
+                        uint32_t w, uint32_t h, // NOLINT(bugprone-easily-swappable-parameters)
+                        uint8_t color)
 {
     for (int32_t Y = y; Y < y + (int32_t)h; Y++) {
         for (int32_t X = x; X < x + (int32_t)w; X++) {
