@@ -70,7 +70,7 @@ $(BUILDDIR)/asm/interruptstubs.o: asm/interruptstubs.s
 	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-.PHONY: lint format tidy check
+.PHONY: lint format tidy check docs docs-watch
 
 format:
 	clang-format -i $(CFILES) $(wildcard include/**/*.h)
@@ -82,6 +82,12 @@ cppcheck:
 	cppcheck --enable=all -I ./include/ --suppress=missingIncludeSystem --suppress=unusedFunction --suppress=staticFunction $(CFILES)
 
 lint: format tidy cppcheck
+
+docs: ## Genera la pagina de documentacion desde docs/ en site/dist/
+	cd site && npx md2site build
+
+docs-watch: ## Regenera la pagina automaticamente al cambiar docs/
+	cd site && npx md2site dev
 
 runqemu: all
 	qemu-system-i386 -boot order=dc -cdrom DemOS.iso -drive file=$(DEMOS_IMG),format=raw,if=ide -serial stdio

@@ -5,10 +5,7 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
-      - 'site/**'
       - '.github/workflows/deploy-docs.yml'
-    # Los cambios en 'site/**' (la página ya construida/editada) también
-    # disparan el despliegue del contenido construido sin regenerarlo.
   workflow_dispatch:
 
 permissions:
@@ -32,68 +29,68 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      # Descarga la última versión de md2site y captura su número de versión.
-      - name: Download latest md2site and get version
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Create minimal site package (pnpm)
+        run: |
+          mkdir -p site
+          cat > site/package.json << 'JSON'
+          {
+            "name": "demos-site",
+            "private": true,
+            "scripts": {
+              "build": "md2site build",
+              "dev": "md2site dev"
+            }
+          }
+          JSON
+
+      - name: Install site dependencies (pnpm)
+        run: pnpm install
+        working-directory: ./site
+
+      - name: Download latest md2site
         run: |
           curl -fsSL -o md2site \
             https://github.com/Jesus-MMM/markdown-to-website/releases/latest/download/md2site-linux-x64
           chmod +x md2site
           echo "CUR_VERSION=$(./md2site --version 2>&1)" >> "$GITHUB_ENV"
 
-      # Versión de md2site con la que se construyó el site actual (si existe).
-      - name: Read previously used md2site version
-        id: prevver
+      - name: Prepare site directory (config + docs source)
         run: |
-          if [ -f site/.md2site-version ]; then
-            echo "PREV_VERSION=$(cat site/.md2site-version)" >> "$GITHUB_ENV"
-          else
-            echo "PREV_VERSION=none" >> "$GITHUB_ENV"
-          fi
-          echo "md2site versión: anterior=$PREV_VERSION / actual=$CUR_VERSION"
-
-      # ------------------------------------------------------------------
-      # md2site SOLO se invoca si hay una NUEVA VERSIÓN de la herramienta
-      # (o si todavía no hay sitio construido). En caso contrario se conserva
-      # el site/ ya construido —que tú puedes editar— y solo se despliega.
-      # ------------------------------------------------------------------
-      - name: Rebuild site (only on new md2site version)
-        if: env.PREV_VERSION != env.CUR_VERSION
-        run: |
-          rm -rf site
-          ./md2site init -o site
-          rm -rf site/docs
+          rm -rf site/docs site/dist site/.md2site-version
           cp -r docs site/docs
+          cat > site/md2site.config.mjs << 'EOF'
+          export default {
+            title: "DemOs Documentacion",
+            lang: "es",
+            base: "demos",
+            outDir: "dist",
+            docsDir: "docs",
+            dev: { port: 5173, open: true },
+          };
+          EOF
+
+      - name: Build site with md2site
+        run: |
           cd site
           MD2SITE_BASE=/demos ../md2site build
+          echo "${{ env.CUR_VERSION }}" > .md2site-version
           cd ..
-          echo "${{ env.CUR_VERSION }}" > site/.md2site-version
-          echo "REBUILT=true" >> "$GITHUB_ENV"
 
-      # Si se regeneró, se guarda el site/ y la nueva versión en main para
-      # que quede disponible en futuras ejecuciones y para que puedas
-      # modificarlo. (No se incluye el binario de md2site: está en .gitignore.)
-      - name: Commit regenerated site to main
-        if: env.REBUILT == 'true'
-        run: |
-          git add site
-          if git diff --cached --quiet; then
-            echo "site sin cambios tras regenerar; nada que commitear"
-          else
-            git commit -m "docs: regenerate site with md2site ${{ env.CUR_VERSION }}"
-            git push origin main
-          fi
-
-      # ------------------------------------------------------------------
-      # Despliegue a la rama gh-pages. La acción peaceiris se encarga de:
-      #   - crear la rama gh-pages si no existe,
-      #   - copiar el contenido de site/dist a gh-pages, y
-      #   - NO generar commit/push si no hay cambios (solo copia si cambió).
-      # Como la rama gh-pages se modifica en el sitio, puedes editar la
-      # página publicada directamente ahí después de cada despliegue.
-      # ------------------------------------------------------------------
-      - name: Deploy to gh-pages
+      - name: Deploy to gh-pages (preserve manually edited files)
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: site/dist
           publish_branch: gh-pages
+          keep_files: true
