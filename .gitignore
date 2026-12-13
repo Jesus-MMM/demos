@@ -11,3 +11,6 @@ build
 # Carpeta de sitio de documentacion: no pertenece a main.
 # Se reconstruye en CI desde docs/ y se despliega a gh-pages.
 /site
+
+# Configuracion local del editor Zed (no pertenece al repo)
+/.zed/
