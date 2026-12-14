@@ -34,7 +34,11 @@ align 4
 section .text
 loader:
     mov esp, kernel_stack + KERNEL_STACK_SIZE
+    /* GRUB pasa en EBX la dirección física de la estructura Multiboot.
+       Se la pasamos como primer argumento a kernel_main (convención C). */
+    push ebx
     call kernel_main
+    add esp, 4
 .hang:
     jmp .hang
 
@@ -55,6 +59,10 @@ section .note.GNU-stack noalloc
 | `BITS 32` | El CPU está en modo protegido de 32 bits (GRUB ya lo configuró así) |
 | `global loader` | Hace visible la etiqueta `loader` para el enlazador (`ld`) |
 | `extern kernel_main` | Declara que `kernel_main` está definida en otro archivo (C) |
+
+### Paso de información de Multiboot
+
+GRUB carga el kernel y deja en el registro **EBX** la dirección física de la estructura `multiboot_info_t`. El loader la empuja a la pila (`push ebx`) antes de llamar a `kernel_main()`, de modo que C recibe el puntero como su primer argumento (`void *bootinfo`). Esto permite al kernel leer el tamaño de memoria (`memoryHi`) y el mapa de memoria (`mmap_addr`/`mmap_length`) para inicializar el **PMM**.
 
 ### Cabecera Multiboot
 
@@ -83,7 +91,11 @@ GRUB busca esta cabecera en los primeros 8 KB del kernel. Debe estar alineada a 
 ```nasm
 loader:
     mov esp, kernel_stack + KERNEL_STACK_SIZE
+    /* GRUB pasa en EBX la dirección física de la estructura Multiboot.
+       Se la pasamos como primer argumento a kernel_main (convención C). */
+    push ebx
     call kernel_main
+    add esp, 4
 .hang:
     jmp .hang
 ```

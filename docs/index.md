@@ -50,6 +50,7 @@ graph TB
     subgraph Kernel
         MAIN[kernel_main<br/>Entry point C]
         GDT[GDT<br/>Descriptores de segmento]
+        PMM[PMM<br/>Memoria física (bitmap 4KB)]
         IDT[IDT + PIC<br/>Manejo de interrupciones]
         DM[driver_manager<br/>Administrador de drivers]
         LOADER[loader.s<br/>Arranque Multiboot]
@@ -97,7 +98,7 @@ graph TB
 | Sección | Contenido |
 |---------|-----------|
 | [Introducción](/introduccion/) | Qué es DemOS, entorno de desarrollo, arquitectura general y flujo de ejecución |
-| [Kernel](/kernel/) | Loader, linker script, kernel principal, GDT, interrupciones, administrador de drivers y librerías |
+| [Kernel](/kernel/) | Loader, linker script, kernel principal, GDT, gestor de memoria física (PMM), interrupciones, administrador de drivers y librerías |
 | [Drivers](/drivers/) | VGA (texto y gráfico), teclado, mouse, puerto serie, temporizador, ATA/IDE y controlador PCI |
 | [Filesystem](/filesystem/) | Sistema de archivos VFS y driver FAT32 |
 | [GUI](/gui/) | Sistema de widgets, escritorio, ventanas y contexto gráfico |

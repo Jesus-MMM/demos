@@ -41,6 +41,7 @@ El decodificador está optimizado para el caso de uso del kernel:
 
 - **No** usa entrelazado **Adam7**.
 - **No** soporta **bitdepth 16** para el color tipo 3 (paleta).
+- El buffer `raw_scratch` (salida inflada, `PNG_RAW_MAX` = 256200 bytes) se asigna dinámicamente mediante el **PMM** (`pmm_alloc_blocks(64)` = 256 KB) la primera vez que se decodifica un PNG, evitando un array estático grande en `.bss`.
 - Límites de tamaño (para 320×200):
 
 | Constante | Valor | Descripción |
@@ -91,5 +92,7 @@ sequenceDiagram
 | Módulo | Uso |
 |--------|-----|
 | `types.h` | Tipos enteros de ancho fijo |
+| `kernel/pmm.h` | Asignación de `raw_scratch` mediante `pmm_alloc_blocks()` |
+| `drivers/serial.h` | Mensajes de error por puerto serie |
 | `fs/vfs.h` | (en el caller) lectura del archivo desde el disco |
 | `drivers/vga.h` | Paleta VGA activa (`dac`) |

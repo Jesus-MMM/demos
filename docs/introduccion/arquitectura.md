@@ -25,6 +25,7 @@ graph TB
     subgraph "Kernel Core"
         MAIN3[kernel_main<br/>Orquestador]
         GDT3[GDT<br/>Segmentación]
+        PMM3[PMM<br/>Memoria física]
         IDT3[IDT + PIC<br/>Interrupciones]
         DM3[driver_manager<br/>Despacho por IRQ]
     end
@@ -61,6 +62,7 @@ graph TB
     GRUB3 --> LOADER3
     LOADER3 --> MAIN3
     MAIN3 --> GDT3
+    MAIN3 --> PMM3
     MAIN3 --> IDT3
     MAIN3 --> DM3
 

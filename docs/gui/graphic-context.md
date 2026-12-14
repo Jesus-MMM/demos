@@ -3,7 +3,7 @@ title: "Contexto gráfico"
 order: 5
 ---
 
-# Contexto gráfico (`include/graphic_context.h` / `src/graphic_context.c`)
+# Contexto gráfico (`include/graphic_context.h` / `src/gui/graphic_context.c`)
 
 ## Qué es
 
@@ -51,6 +51,22 @@ flowchart LR
 
 Dibujan sobre el **back buffer** del driver VGA (memoria intermedia), no directamente sobre la SRAM de video.
 
+El back buffer se asigna dinámicamente mediante el **PMM** (`pmm_alloc_blocks(16)` = 64 KB) en `graphic_context_init()`, evitando un array estático grande en `.bss`.
+
+```c
+static uint8_t *back_buffer = NULL;  // Asignado por PMM en graphic_context_init()
+
+void graphic_context_init(graphic_context_t *gc)
+{
+    gc->put_pixel = default_put_pixel;
+    gc->fill_rectangle = default_fill_rectangle;
+
+    if (back_buffer == NULL) {
+        back_buffer = (uint8_t *)pmm_alloc_blocks(16); /* 64 KB */
+    }
+}
+```
+
 ### `graphic_context_blit_image`
 
 ```c
@@ -89,4 +105,6 @@ flowchart TD
 | Módulo | Uso |
 |--------|-----|
 | `drivers/vga.h` | Handlers de dibujo por defecto (put_pixel, fill_rectangle) |
+| `drivers/serial.h` | Mensajes de error por puerto serie |
+| `kernel/pmm.h` | Asignación del back buffer mediante `pmm_alloc_blocks()` |
 | `types.h` | Tipos enteros |
