@@ -217,12 +217,12 @@ static uint32_t keyboard_handle_interrupt(driver_t *self, uint32_t esp)
 flowchart TD
     A[keyboard_handle_interrupt] --> B[Leer scancode de 0x60]
     B --> C{"¿key >= 0x80?"}
-    C -->|Sí - break code| Z[Ignorar, retornar esp]
+    C -->|Sí - break code| Z["Ignorar, retornar esp"]
     C -->|No - make code| D{"¿hay on_key_down?"}
     D -->|No| Z
     D -->|Sí| E[Switch: traducir a ASCII]
     E --> F{"¿c != 0?"}
-    F -->|Sí| G[kb->on_key_down c, handler_data]
+    F -->|Sí| G["kb->on_key_down c, handler_data"]
     F -->|No| Z
     G --> Z
 ```

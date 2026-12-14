@@ -68,13 +68,13 @@ Bloque 32: bit 0 de uint32_t[1]
 
 ```mermaid
 flowchart TD
-    A[GRUB pasa puntero Multiboot en EBX] --> B[loader.s: push ebx → kernel_main]
-    B --> C[kernel_main lee memoryHi del bootinfo]
-    C --> D[pmm_init(mem_size_kb, bitmap_addr)]
+    A["GRUB pasa puntero Multiboot en EBX"] --> B["loader.s: push ebx → kernel_main"]
+    B --> C["kernel_main lee memoryHi del bootinfo"]
+    C --> D["pmm_init(mem_size_kb, bitmap_addr)"]
     D --> E["Toda la memoria marcada como usada<br/>(bitmap a 0xFF)"]
-    E --> F[pmm_init_region(2 MB, RAM_total - 2 MB)]
+    E --> F["pmm_init_region(2 MB, RAM_total - 2 MB)"]
     F --> G["Liberar memoria usable desde 2 MB en adelante"]
-    G --> H[Asignar buffers grandes por PMM:<br/>background_pixels, vga_palette, back_buffer, raw_scratch]
+    G --> H["Asignar buffers grandes por PMM:<br/>background_pixels, vga_palette, back_buffer, raw_scratch"]
 ```
 
 ### `pmm_init()` — Inicialización del gestor
@@ -172,20 +172,20 @@ if (raw_scratch == NULL) {
 
 ```mermaid
 flowchart TD
-    A[pmm_alloc_block] --> B[¿Hay bloques libres?]
-    B -->|No| C[Retorna NULL]
-    B -->|Sí| D[pmm_bitmap_first_free()]
-    D --> E[Buscar bit a 0 en bitmap]
-    E --> F[pmm_bitmap_set(frame)]
-    F --> G[Marcar bloque como usado]
-    G --> H[g_pmm_used_blocks++]
-    H --> I[Retornar frame * 4096]
+    A["pmm_alloc_block"] --> B["¿Hay bloques libres?"]
+    B -->|No| C["Retorna NULL"]
+    B -->|Sí| D["pmm_bitmap_first_free()"]
+    D --> E["Buscar bit a 0 en bitmap"]
+    E --> F["pmm_bitmap_set(frame)"]
+    F --> G["Marcar bloque como usado"]
+    G --> H["g_pmm_used_blocks++"]
+    H --> I["Retornar frame * 4096"]
 
-    J[pmm_alloc_blocks(count)] --> K[Buscar count bits consecutivos a 0]
-    K --> L[¿Encontrados?]
-    L -->|No| M[Retorna NULL]
-    L -->|Sí| N[Marcar todos como usados]
-    N --> O[Retornar start_frame * 4096]
+    J["pmm_alloc_blocks(count)"] --> K["Buscar count bits consecutivos a 0"]
+    K --> L["¿Encontrados?"]
+    L -->|No| M["Retorna NULL"]
+    L -->|Sí| N["Marcar todos como usados"]
+    N --> O["Retornar start_frame * 4096"]
 ```
 
 ## Paso de información de memoria desde GRUB

@@ -357,12 +357,12 @@ uint32_t handle_interrupt(uint8_t interrupt_number, uint32_t stack_pointer)
 
 ```mermaid
 flowchart TD
-    A[handle_interrupt num, esp] --> B{"¿num < 0x20?"}
+    A["handle_interrupt num, esp"] --> B{"¿num < 0x20?"}
     B -->|Sí| C["Excepción: cli; hlt<br/>(detener CPU)"]
     B -->|No| D[driver_manager_get_driver_for_irq]
     C --> D
     D --> E{"¿driver existe y<br/>tiene handle_interrupt?"}
-    E -->|Sí| F[drv->handle_interrupt drv, esp]
+    E -->|Sí| F["drv->handle_interrupt drv, esp"]
     E -->|No| G[No hay handler]
     F --> H[EOI PIC maestro 0x20]
     G --> H

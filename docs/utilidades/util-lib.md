@@ -25,9 +25,9 @@ Calcula la longitud de una cadena terminada en nulo.
 ```mermaid
 flowchart TD
     A["strlen(str)"] --> B{str == NULL ?}
-    B -->|Sí| Z[Devolver -1]
-    B -->|No| C[Recorrer hasta '\0'<br/>contando caracteres]
-    C --> D[Devolver longitud]
+    B -->|Sí| Z["Devolver -1"]
+    B -->|No| C["Recorrer hasta '\\0'<br/>contando caracteres"]
+    C --> D["Devolver longitud"]
 ```
 
 Se usa en varios módulos (VFS, serial, etc.) para evitar depender de la libc.

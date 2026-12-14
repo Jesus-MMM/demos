@@ -36,7 +36,7 @@ graph LR
     B[Byte 1<br/>Mov. X] --> PACKET
     C[Byte 2<br/>Mov. Y] --> PACKET
     PACKET --> DE[Decodificación]
-    DE --> MOVE[on_mouse_move x_offset, y_offset]
+    DE --> MOVE["on_mouse_move x_offset, y_offset"]
     DE --> BTN[on_mouse_button]
 ```
 
@@ -181,7 +181,7 @@ flowchart TD
     B -->|bit 5 set| C[Leer byte del paquete de 0x60]
     C --> D["offset = (offset + 1) % 3"]
     D --> E{"¿offset == 0?<br/>(paquete completo)"}
-    E -->|Sí| F[on_mouse_move byte1, byte2]
+    E -->|Sí| F["on_mouse_move byte1, byte2"]
     E -->|No| G[Continuar]
     F --> G
     G --> H[Detectar cambios de botones]

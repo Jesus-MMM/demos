@@ -44,10 +44,10 @@ void desktop_draw(desktop_t *desktop, graphic_context_t *gc);
 
 ```mermaid
 flowchart TD
-    A[desktop_draw] --> B[componer fondo persistente<br/>graphic_context_blit_image]
-    B --> C[composite_widget_draw<br/>base raíz → ventanas e hijos]
-    C --> D[Dibujar rectángulo del cursor<br/>en mouse_x, mouse_y]
-    D --> E[graphic_context_flush<br/>espera retrace + swap]
+    A["desktop_draw"] --> B["componer fondo persistente<br/>graphic_context_blit_image"]
+    B --> C["composite_widget_draw<br/>base raíz → ventanas e hijos"]
+    C --> D["Dibujar rectángulo del cursor<br/>en mouse_x, mouse_y"]
+    D --> E["graphic_context_flush<br/>espera retrace + swap"]
 ```
 
 ## Fondo del escritorio
@@ -58,9 +58,9 @@ void desktop_set_background(desktop_t *desktop, const uint8_t *pixels, uint32_t 
 
 ```mermaid
 flowchart LR
-    A[background_load_from_disk<br/>lee /FONDO.PNG del disco] --> B[decodificar PNG]
-    B --> C[desktop_set_background]
-    C --> D[imagen indexada w*h<br/>se parte del back buffer]
+    A["background_load_from_disk<br/>lee /FONDO.PNG del disco"] --> B["decodificar PNG"]
+    B --> C["desktop_set_background"]
+    C --> D["imagen indexada w*h<br/>se parte del back buffer"]
 ```
 
 El fondo se copia al back buffer en cada frame (via `graphic_context_blit_image`), detrás de las ventanas. Al ser persistente, no se sobrescribe con el flujo de dibujo. Se espera una imagen indexada de `w*h` bytes.
@@ -96,11 +96,11 @@ flowchart LR
     MOUSEDRV --> MB
     KBDDRV --> KD
     KBDDRV --> KU
-    MM --> DISPATCH[Despacho a ventanas<br/>composite_widget]
+    MM --> DISPATCH["Despacho a ventanas<br/>composite_widget"]
     MB --> DISPATCH
     KD --> DISPATCH
     KU --> DISPATCH
-    DISPATCH --> DRAW[Redibujado]
+    DISPATCH --> DRAW["Redibujado"]
 ```
 
 ## Dependencias

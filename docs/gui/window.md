@@ -45,12 +45,12 @@ void window_draw(window_t *win, graphic_context_t *gc);
 
 ```mermaid
 flowchart TD
-    A[window_draw] --> B[composite_widget_draw<br/>base compuesta]
-    B --> C[Rellenar barra de título<br/>en la parte superior]
-    C --> D[Componer rectángulo<br/>etiqueta/título]
+    A["window_draw"] --> B["composite_widget_draw<br/>base compuesta"]
+    B --> C["Rellenar barra de título<br/>en la parte superior"]
+    C --> D["Componer rectángulo<br/>etiqueta/título"]
     D --> E{¿label?}
-    E -->|Sí| F[Dibujar texto del título]
-    E -->|No| G[Sin título]
+    E -->|Sí| F["Dibujar texto del título"]
+    E -->|No| G["Sin título"]
 ```
 
 ## Arrastre de ventanas
@@ -59,17 +59,17 @@ Una ventana se arrastra cuando se pulsa con el **botón izquierdo** en su barra 
 
 ```mermaid
 flowchart TD
-    A[window_on_mouse_down<br/>x, y, button] --> B{¿button == izquierdo?}
-    B -->|Sí| C[dragging = true<br/>pide el foco]
-    B -->|No| D[No arrastrar]
-    C --> E[Fin del press]
+    A["window_on_mouse_down<br/>x, y, button"] --> B{¿button == izquierdo?}
+    B -->|Sí| C["dragging = true<br/>pide el foco"]
+    B -->|No| D["No arrastrar"]
+    C --> E["Fin del press"]
     D --> E
 
-    F[window_on_mouse_move<br/>oldx, oldy, newx, newy] --> G{dragging?}
-    G -->|Sí| H[Desplazar ventana<br/>según el delta del ratón]
-    G -->|No| I[Sin movimiento]
+    F["window_on_mouse_move<br/>oldx, oldy, newx, newy"] --> G{dragging?}
+    G -->|Sí| H["Desplazar ventana<br/>según el delta del ratón"]
+    G -->|No| I["Sin movimiento"]
 
-    J[window_on_mouse_up] --> K[dragging = false]
+    J["window_on_mouse_up"] --> K["dragging = false"]
 ```
 
 ### Funciones de arrastre

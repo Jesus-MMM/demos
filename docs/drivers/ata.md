@@ -68,7 +68,7 @@ void ata_read_sectors(uint32_t lba, uint8_t sector_count, uint8_t *target)
 
 ```mermaid
 flowchart TD
-    A[ata_read_sectors lba, count, target] --> B["0x1F6 = 0xE0 | (lba >> 24)<br/>seleccionar master"]
+    A["ata_read_sectors lba, count, target"] --> B["0x1F6 = 0xE0 | (lba >> 24)<br/>seleccionar master"]
     B --> C["0x1F2 = count<br/>sector count"]
     C --> D["0x1F3-0x1F5 = lba bajo/medio/alto"]
     D --> E["0x1F7 = 0x20<br/>READ SECTORS"]
@@ -88,7 +88,7 @@ graph LR
     FAT32 --> ATA[ata_read_sectors<br/>leer BPB + clusters]
     ATA --> DISK[Disco demos.img]
     FAT32 --> VFS[VFS mount /]
-    VFS --> READ[leer HELLO.TXT, FONDO.PNG]
+    VFS --> READ["leer HELLO.TXT, FONDO.PNG"]
 ```
 
 El filesystem FAT32 usa este driver para leer:

@@ -137,15 +137,15 @@ typedef struct {
 
 ```mermaid
 flowchart TD
-    A[fat32_mount fs, read, write, mount_point] --> B[ata_read_sectors sector 0<br/>leer boot sector]
+    A["fat32_mount fs, read, write, mount_point"] --> B["ata_read_sectors sector 0<br/>leer boot sector"]
     B --> C{Validar firma<br/>0x55 0xAA?}
-    C -->|No| Z[Error: no es FAT32]
-    C -->|Sí| D[Parsee BPB]
+    C -->|No| Z["Error: no es FAT32"]
+    C -->|Sí| D["Parsee BPB"]
     D --> E["Calcular first_fat_sector<br/>first_data_sector<br/>cluster_size"]
-    E --> F[Inicializar vfs_ops_t]
+    E --> F["Inicializar vfs_ops_t"]
     F --> G{¿mount_point?}
-    G -->|Sí| H[vfs_mount mount_point]
-    G -->|No| I[Listo]
+    G -->|Sí| H["vfs_mount mount_point"]
+    G -->|No| I["Listo"]
     H --> I
 ```
 
@@ -154,7 +154,7 @@ flowchart TD
 ```mermaid
 flowchart LR
     A["fat32_read_cluster<br/>cluster, buffer"] --> B["Calcular sector del cluster:<br/>first_data_sector + (cluster-2) × sectors_per_cluster"]
-    B --> C[ata_read_sectors]
+    B --> C["ata_read_sectors"]
     C --> D["Copiar datos al buffer"]
 ```
 
@@ -162,12 +162,12 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A["fat32_next_cluster<br/>current"] --> B[Calcular entrada FAT:<br/>cluster × 4 bytes / 512]
-    B --> C[Leer sector de la FAT]
+    A["fat32_next_cluster<br/>current"] --> B["Calcular entrada FAT:<br/>cluster × 4 bytes / 512"]
+    B --> C["Leer sector de la FAT"]
     C --> D["Leer dword (32 bits)"]
     D --> E{¿valor >= FAT32_EOC?}
-    E -->|Sí| F[Retornar FAT32_EOC<br/>fin de cadena]
-    E -->|No| G[Retornar siguiente cluster]
+    E -->|Sí| F["Retornar FAT32_EOC<br/>fin de cadena"]
+    E -->|No| G["Retornar siguiente cluster"]
 ```
 
 ## Layout del disco demos.img

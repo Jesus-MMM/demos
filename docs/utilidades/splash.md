@@ -25,12 +25,12 @@ Muestra una animación de inicio con **texto grande (5x5)** y **recuadros** usan
 
 ```mermaid
 flowchart TD
-    A[animate_splash] --> B[Limpiar pantalla en modo texto]
-    B --> C[Dibujar recuadro decorativo<br/>draw_box]
-    C --> D[Dibujar caracteres grandes 'DemOS'<br/>draw_big_char con glifos 5x5]
-    D --> E[Animación: alternar colores /<br/>parpadeo por tiempo (timer)]
-    E --> F[Esperar / pausa]
-    F --> G[Terminar animación]
+    A["animate_splash"] --> B["Limpiar pantalla en modo texto"]
+    B --> C["Dibujar recuadro decorativo<br/>draw_box"]
+    C --> D["Dibujar caracteres grandes 'DemOS'<br/>draw_big_char con glifos 5x5"]
+    D --> E["Animación: alternar colores /<br/>parpadeo por tiempo (timer)"]
+    E --> F["Esperar / pausa"]
+    F --> G["Terminar animación"]
 ```
 
 ## Dependencias

@@ -18,20 +18,20 @@ order: 3
 
 ```mermaid
 flowchart TB
-    A[fs_test_run] --> B[vfs_init]
-    B --> C[fat32_mount via ata_read_sectors → /]
+    A["fs_test_run"] --> B["vfs_init"]
+    B --> C["fat32_mount via ata_read_sectors → /"]
     C --> D{¿Montaje OK?}
-    D -->|No| Z[Imprimir error]
-    D -->|Sí| E[Leer directorio raíz /]
-    E --> F[Buscar docs/]
-    F --> G[Leer directorio /docs]
-    G --> H[Leer /HELLO.TXT]
-    H --> I[Leer /docs/README.TXT]
-    I --> J[Intentar leer archivo inexistente]
+    D -->|No| Z["Imprimir error"]
+    D -->|Sí| E["Leer directorio raíz /"]
+    E --> F["Buscar docs/"]
+    F --> G["Leer directorio /docs"]
+    G --> H["Leer /HELLO.TXT"]
+    H --> I["Leer /docs/README.TXT"]
+    I --> J["Intentar leer archivo inexistente"]
     J --> K{¿Error correcto?}
-    K -->|Sí| L[Imprimir todas las pruebas OK]
-    K -->|No| M[Imprimir fallo]
-    Z --> END[Fin]
+    K -->|Sí| L["Imprimir todas las pruebas OK"]
+    K -->|No| M["Imprimir fallo"]
+    Z --> END["Fin"]
     L --> END
     M --> END
 ```
@@ -62,11 +62,11 @@ Si algo falla, se imprime el punto exacto del error para facilitar la depuració
 
 ```mermaid
 graph LR
-    MAIN[kernel_main] --> FSTEST[fs_test_run]
-    FSTEST --> VFS[vfs_init / vfs_mount]
-    VFS --> FAT32[fat32_mount]
-    FAT32 --> ATA[ata_read_sectors]
-    ATA --> DISK[demos.img]
+    MAIN["kernel_main"] --> FSTEST["fs_test_run"]
+    FSTEST --> VFS["vfs_init / vfs_mount"]
+    VFS --> FAT32["fat32_mount"]
+    FAT32 --> ATA["ata_read_sectors"]
+    ATA --> DISK["demos.img"]
 ```
 
 > **Nota**: `fs_test_run()` se ejecuta **antes** del cambio al modo gráfico, por lo que puede usar el puerto serie sin interferir con la pantalla.

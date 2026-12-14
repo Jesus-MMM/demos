@@ -254,7 +254,7 @@ El escaneo recorre **todos los buses (0-255)**, **dispositivos (0-31)** y sus **
 flowchart TD
     A[select_drivers manager] --> B[Bus 0..255]
     B --> C[Device 0..31]
-    C --> D[vid = pci_read bus, device, 0, 0x00]
+    C --> D["vid = pci_read bus, device, 0, 0x00"]
     D --> E{"¿vid == 0x0000 o 0xFFFF?"}
     E -->|Sí - slot vacío| C
     E -->|No| F{"¿device_has_functions?"}

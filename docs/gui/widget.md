@@ -72,7 +72,7 @@ Las coordenadas son **relativas al padre**. `widget_model_to_screen()` las convi
 ```mermaid
 flowchart TD
     A["widget_model_to_screen(widget, x, y)"] --> B{widget ?}
-    B -->|Sí| C[x += widget->x; y += widget->y]
+    B -->|Sí| C["x += widget->x; y += widget->y"]
     C --> D["widget = widget->parent (subir)"]
     D --> B
     B -->|No - raíz alcanzada| E[Coordenadas de pantalla listas]

@@ -42,11 +42,11 @@ graph TB
 
 ```mermaid
 flowchart LR
-    A[Cursor del ratón<br/>actualizado] --> B[desktop_draw]
-    B --> C[graphic_context_blit_image<br/>fondo persistente]
-    C --> D[composite_widget_draw<br/>ventanas + hijos]
-    D --> E[Dibujar rectángulo cursor]
-    E --> F[graphic_context_flush<br/>espera retrace + swap]
+    A["Cursor del ratón<br/>actualizado"] --> B["desktop_draw"]
+    B --> C["graphic_context_blit_image<br/>fondo persistente"]
+    C --> D["composite_widget_draw<br/>ventanas + hijos"]
+    D --> E["Dibujar rectángulo cursor"]
+    E --> F["graphic_context_flush<br/>espera retrace + swap"]
 ```
 
 ## Jerarquía de widgets

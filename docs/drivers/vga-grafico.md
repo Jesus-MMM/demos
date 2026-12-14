@@ -11,7 +11,7 @@ El kernel cambia a **modo gráfico** (Mode 13h / modo 320x200x256) para mostrar 
 
 ```mermaid
 graph TB
-    A[vga_set_mode 320,200,8] --> B[Escribir registros VGA]
+    A["vga_set_mode 320,200,8"] --> B[Escribir registros VGA]
     B --> C["Framebuffer en segmento 0xA0000"]
     C --> D["320 × 200 × 1 byte = 64,000 bytes"]
     D --> E["Cada byte = índice de paleta (0-255)"]
@@ -206,12 +206,12 @@ Lee las 256 entradas de la paleta. Se usa para convertir los colores de una imag
 
 ```mermaid
 flowchart TD
-    A[kernel_main] --> B[vga_set_mode 320,200,8]
-    B --> C[vga_fill_rectangle fondo]
-    C --> D[background_load_from_disk<br/>PNG → background_pixels]
-    D --> E[desktop_draw - dibuja en back buffer]
-    E --> F[graphic_context_flush<br/>back buffer → VGA framebuffer]
-    F --> G[Pantalla 320x200]
+    A["kernel_main"] --> B["vga_set_mode 320,200,8"]
+    B --> C["vga_fill_rectangle fondo"]
+    C --> D["background_load_from_disk<br/>PNG → background_pixels"]
+    D --> E["desktop_draw - dibuja en back buffer"]
+    E --> F["graphic_context_flush<br/>back buffer → VGA framebuffer"]
+    F --> G["Pantalla 320x200"]
 ```
 
 El kernel cambia del modo texto (splash) al modo gráfico antes de crear el escritorio.

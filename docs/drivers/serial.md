@@ -95,7 +95,7 @@ flowchart TD
     A[1. Desactivar interrupciones<br/>0x00 al registro de interrupciones] --> B[2. Activar DLAB<br/>bit 7 Line Control = 1]
     B --> C[3. Establecer baud rate<br/>divisor = 1 → 115200 baud]
     C --> D[4. Configurar Line<br/>0x03 = 8N1]
-    D --> E[5. Habilitar FIFO<br/>0xC7 = FIFO, umbral 14 bytes]
+    D --> E["5. Habilitar FIFO<br/>0xC7 = FIFO, umbral 14 bytes"]
 ```
 
 | Paso | Qué hace |

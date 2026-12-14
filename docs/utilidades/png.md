@@ -54,13 +54,13 @@ El decodificador está optimizado para el caso de uso del kernel:
 
 ```mermaid
 flowchart TD
-    A["png_decode_indexed(file, ...)"] --> B[parsear firma y chunks<br/>IHDR / PLTE / tRNS / IDAT / IEND]
-    B --> C[Validar tipo de color y bitdepth]
-    C --> D[Inflate: descomprimir flujo IDAT<br/>implementación zlib propia]
-    D --> E[Reconstruir escaneo de filas<br/>aplicar filtros Sub/Up/Average/Paeth]
-    E --> F[Para cada píxel:<br/>convertir canal a índice de paleta VGA]
-    F --> G[Escribir en out_pixels]
-    G --> H[Devolver true y dimensiones]
+    A["png_decode_indexed(file, ...)"] --> B["parsear firma y chunks<br/>IHDR / PLTE / tRNS / IDAT / IEND"]
+    B --> C["Validar tipo de color y bitdepth"]
+    C --> D["Inflate: descomprimir flujo IDAT<br/>implementación zlib propia"]
+    D --> E["Reconstruir escaneo de filas<br/>aplicar filtros Sub/Up/Average/Paeth"]
+    E --> F["Para cada píxel:<br/>convertir canal a índice de paleta VGA"]
+    F --> G["Escribir en out_pixels"]
+    G --> H["Devolver true y dimensiones"]
 ```
 
 ### Paso a paso
