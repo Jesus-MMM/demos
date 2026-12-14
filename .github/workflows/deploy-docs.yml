@@ -58,15 +58,16 @@ jobs:
           # Mermaid genera HTML válido dentro de foreignObject (por ejemplo,
           # <p>...</p> y <br>). Parsear el SVG como XML estricto provoca
           # errores de etiquetas en navegadores y lectores de GitHub Pages.
-          replacement = '''    var doc = new DOMParser().parseFromString(String(str), "text/html");
-    var svg = doc.querySelector("svg");
-    if (!svg) throw new Error("Mermaid no produjo un SVG válido");'''
+          replacement = (
+              "    var doc = new DOMParser().parseFromString(String(str), \"text/html\");\n"
+              "    var svg = doc.querySelector(\"svg\");\n"
+              '    if (!svg) throw new Error("Mermaid no produjo un SVG válido");\n'
+          )
           start = text.find("  function stringToSvg(str) {")
           end = text.find("    var vb = svg.getAttribute(\"viewBox\");", start)
           if start < 0 or end < 0:
               raise SystemExit("No se encontró la función stringToSvg en la plantilla")
           prefix = text[start:end]
-          marker = '    var vb = svg.getAttribute("viewBox");'
           text = text[:start] + prefix.split("\n", 1)[0] + "\n" + replacement + "\n" + text[end:]
           path.write_text(text)
           PY
