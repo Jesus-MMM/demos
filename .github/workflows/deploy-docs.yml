@@ -96,4 +96,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: site/dist
           publish_branch: gh-pages
-          keep_files: true
+          # keep_files: false (default) -> limpia gh-pages y sube el
+          # CONTENIDO de site/dist a la RAIZ, para que /demos/build/
+          # (y las rutas anidadas) resuelvan correctamente.
