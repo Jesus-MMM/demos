@@ -240,7 +240,9 @@ menuentry "DemOS" {
     uint32_t mmap_addr;    /* dirección del mapa de memoria */
 } multiboot_info_t;
 
-/* Bitmap estático de bloques de memoria física (64 KB = hasta ~2 GB de RAM   */
+/* Bitmap estático de bloques de memoria física (64 KB = hasta ~2 GB de RAM
+   gestionables, suficiente para esta etapa sin paginación). Como no hay
+   paginación habilitada, dirección virtual == dirección física. */
 static uint8_t pmm_bitmap[65536];
 
 /* Buffers grandes asignados por el PMM */
