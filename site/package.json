@@ -1,9 +1,0 @@
-{
-  "name": "demos-site",
-  "private": true,
-  "description": "Sitio de documentación de DemOS generado con md2site desde docs/",
-  "scripts": {
-    "build": "md2site build",
-    "dev": "md2site dev"
-  }
-}
