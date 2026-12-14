@@ -468,12 +468,12 @@ int8_t is_data_received(uint16_t com)
 <h2>Uso según el módulo</h2>
 <p>El puerto serie se usa ampliamente en todo el kernel para depuración:</p>
 <div class="diagram diagram-mermaid"><pre class="mermaid">graph TB
-    MAIN[main.c&#x3C;br/>[KERNEL] Stage messages]
-    GDT[gdt.c&#x3C;br/>[GDT] Descriptors filled]
-    KB[keyboard.c&#x3C;br/>[KB] Keyboard activated]
-    MS[mouse.c&#x3C;br/>[MS] Mouse activated]
-    PCI[pci.c&#x3C;br/>[PCI] B:/D:/F:/V:/DEV:]
-    FS[fat32/fstest&#x3C;br/>[FS] mount/read]
+    MAIN["main.c&#x3C;br/>[KERNEL] Stage messages"]
+    GDT["gdt.c&#x3C;br/>[GDT] Descriptors filled"]
+    KB["keyboard.c&#x3C;br/>[KB] Keyboard activated"]
+    MS["mouse.c&#x3C;br/>[MS] Mouse activated"]
+    PCI["pci.c&#x3C;br/>[PCI] B:/D:/F:/V:/DEV:"]
+    FS["fat32/fstest&#x3C;br/>[FS] mount/read"]
 
     MAIN --> DEB[Puerto serie COM1]
     GDT --> DEB
