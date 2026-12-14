@@ -26,7 +26,7 @@ jobs:
 
       - name: Fetch gh-pages templates
         run: |
-          git fetch origin gh-pages
+          git fetch origin gh-pages:origin/gh-pages
 
       - name: Download md2site binary
         run: |
@@ -42,7 +42,7 @@ jobs:
 
           # Extraer solo los templates custom de la rama gh-pages
           mkdir -p site/templates
-          git archive origin/gh-pages site/templates | tar -x -C site/
+          git archive origin/gh-pages site/templates | tar -x -C site/ --strip-components=1
 
           # No ejecutar `md2site init` aquí: sobrescribe docs/index.md y mezcla
           # la documentación de ejemplo del generador con la de DemOS.
