@@ -207,7 +207,7 @@
 </code></pre>
 <h2>Diagrama de flujo</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[ata_read_sectors lba, count, target] --> B["0x1F6 = 0xE0 | (lba >> 24)&#x3C;br/>seleccionar master"]
+    A["ata_read_sectors lba, count, target"] --> B["0x1F6 = 0xE0 | (lba >> 24)&#x3C;br/>seleccionar master"]
     B --> C["0x1F2 = count&#x3C;br/>sector count"]
     C --> D["0x1F3-0x1F5 = lba bajo/medio/alto"]
     D --> E["0x1F7 = 0x20&#x3C;br/>READ SECTORS"]
@@ -223,7 +223,7 @@
     FAT32 --> ATA[ata_read_sectors&#x3C;br/>leer BPB + clusters]
     ATA --> DISK[Disco demos.img]
     FAT32 --> VFS[VFS mount /]
-    VFS --> READ[leer HELLO.TXT, FONDO.PNG]</pre></div>
+    VFS --> READ["leer HELLO.TXT, FONDO.PNG"]</pre></div>
 <p>El filesystem FAT32 usa este driver para leer:</p>
 <ol>
 <li>El <strong>boot sector</strong> (BPB) con parámetros del filesystem.</li>

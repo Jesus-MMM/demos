@@ -120,7 +120,7 @@
 <h2>¿Qué es?</h2>
 <p>El kernel cambia a <strong>modo gráfico</strong> (Mode 13h / modo 320x200x256) para mostrar el escritorio y las ventanas. En este modo, cada píxel es un <strong>índice de color de 8 bits</strong> apuntando a una paleta de 256 colores.</p>
 <div class="diagram diagram-mermaid"><pre class="mermaid">graph TB
-    A[vga_set_mode 320,200,8] --> B[Escribir registros VGA]
+    A["vga_set_mode 320,200,8"] --> B[Escribir registros VGA]
     B --> C["Framebuffer en segmento 0xA0000"]
     C --> D["320 × 200 × 1 byte = 64,000 bytes"]
     D --> E["Cada byte = índice de paleta (0-255)"]</pre></div>
@@ -356,7 +356,7 @@ void vga_read_palette(uint8_t (*dac)[3]);
 <p>Lee las 256 entradas de la paleta. Se usa para convertir los colores de una imagen PNG a índices de la paleta VGA activa.</p>
 <h2>Uso en el kernel</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[kernel_main] --> B[vga_set_mode 320,200,8]
+    A[kernel_main] --> B["vga_set_mode 320,200,8"]
     B --> C[vga_fill_rectangle fondo]
     C --> D[background_load_from_disk&#x3C;br/>PNG → background_pixels]
     D --> E[desktop_draw - dibuja en back buffer]

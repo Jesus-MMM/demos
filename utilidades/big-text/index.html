@@ -161,7 +161,7 @@ extern const uint8_t glyph_S[CHAR_H][CHAR_W];
     A["draw_big_char(glyph, r0, c0, color)"] --> B[Recorrer filas 0..4]
     B --> C[Recorrer columnas 0..4]
     C --> D{glyph[r][c] == 1 ?}
-    D -->|Sí| E[Encender píxel en r0+r, c0+c]
+    D -->|Sí| E["Encender píxel en r0+r, c0+c"]
     D -->|No| F[Seguir]
     E --> F
     F --> C

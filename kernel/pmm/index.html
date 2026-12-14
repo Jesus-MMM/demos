@@ -207,13 +207,13 @@ Bloque 32: bit 0 de uint32_t[1]
 </table>
 <h2>Flujo de inicialización</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[GRUB pasa puntero Multiboot en EBX] --> B[loader.s: push ebx → kernel_main]
-    B --> C[kernel_main lee memoryHi del bootinfo]
-    C --> D[pmm_init(mem_size_kb, bitmap_addr)]
+    A["GRUB pasa puntero Multiboot en EBX"] --> B["loader.s: push ebx → kernel_main"]
+    B --> C["kernel_main lee memoryHi del bootinfo"]
+    C --> D["pmm_init(mem_size_kb, bitmap_addr)"]
     D --> E["Toda la memoria marcada como usada&#x3C;br/>(bitmap a 0xFF)"]
-    E --> F[pmm_init_region(2 MB, RAM_total - 2 MB)]
+    E --> F["pmm_init_region(2 MB, RAM_total - 2 MB)"]
     F --> G["Liberar memoria usable desde 2 MB en adelante"]
-    G --> H[Asignar buffers grandes por PMM:&#x3C;br/>background_pixels, vga_palette, back_buffer, raw_scratch]</pre></div>
+    G --> H["Asignar buffers grandes por PMM:&#x3C;br/>background_pixels, vga_palette, back_buffer, raw_scratch"]</pre></div>
 <h3><code>pmm_init()</code> — Inicialización del gestor</h3>
 <pre><code class="language-c">void pmm_init(uint32_t mem_size_kb, physical_addr bitmap)
 </code></pre>
@@ -384,20 +384,20 @@ vga_palette       = (uint8_t (*)[3])pmm_alloc_blocks(1); /* 4 KB */
 </code></pre>
 <h2>Diagrama del flujo de asignación</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[pmm_alloc_block] --> B[¿Hay bloques libres?]
-    B -->|No| C[Retorna NULL]
-    B -->|Sí| D[pmm_bitmap_first_free()]
-    D --> E[Buscar bit a 0 en bitmap]
-    E --> F[pmm_bitmap_set(frame)]
-    F --> G[Marcar bloque como usado]
-    G --> H[g_pmm_used_blocks++]
-    H --> I[Retornar frame * 4096]
+    A["pmm_alloc_block"] --> B["¿Hay bloques libres?"]
+    B -->|No| C["Retorna NULL"]
+    B -->|Sí| D["pmm_bitmap_first_free()"]
+    D --> E["Buscar bit a 0 en bitmap"]
+    E --> F["pmm_bitmap_set(frame)"]
+    F --> G["Marcar bloque como usado"]
+    G --> H["g_pmm_used_blocks++"]
+    H --> I["Retornar frame * 4096"]
 
-    J[pmm_alloc_blocks(count)] --> K[Buscar count bits consecutivos a 0]
-    K --> L[¿Encontrados?]
-    L -->|No| M[Retorna NULL]
-    L -->|Sí| N[Marcar todos como usados]
-    N --> O[Retornar start_frame * 4096]</pre></div>
+    J["pmm_alloc_blocks(count)"] --> K["Buscar count bits consecutivos a 0"]
+    K --> L["¿Encontrados?"]
+    L -->|No| M["Retorna NULL"]
+    L -->|Sí| N["Marcar todos como usados"]
+    N --> O["Retornar start_frame * 4096"]</pre></div>
 <h2>Paso de información de memoria desde GRUB</h2>
 <p><code>asm/loader.s</code> recibe el puntero a la estructura Multiboot en el registro <strong>EBX</strong> (proporcionado por GRUB) y lo pasa como primer argumento a <code>kernel_main()</code>:</p>
 <pre><code class="language-nasm">loader:

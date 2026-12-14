@@ -167,7 +167,7 @@ typedef struct widget {
 <h2>Coordenadas de modelo a pantalla</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
     A["widget_model_to_screen(widget, x, y)"] --> B{widget ?}
-    B -->|Sí| C[x += widget->x; y += widget->y]
+    B -->|Sí| C["x += widget->x; y += widget->y"]
     C --> D["widget = widget->parent (subir)"]
     D --> B
     B -->|No - raíz alcanzada| E[Coordenadas de pantalla listas]</pre></div>

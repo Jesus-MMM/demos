@@ -144,7 +144,7 @@
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
     A[desktop_draw] --> B[componer fondo persistente&#x3C;br/>graphic_context_blit_image]
     B --> C[composite_widget_draw&#x3C;br/>base raíz → ventanas e hijos]
-    C --> D[Dibujar rectángulo del cursor&#x3C;br/>en mouse_x, mouse_y]
+    C --> D["Dibujar rectángulo del cursor&#x3C;br/>en mouse_x, mouse_y"]
     D --> E[graphic_context_flush&#x3C;br/>espera retrace + swap]</pre></div>
 <h2>Fondo del escritorio</h2>
 <pre><code class="language-c">void desktop_set_background(desktop_t *desktop, const uint8_t *pixels, uint32_t w, uint32_t h);

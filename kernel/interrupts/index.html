@@ -493,12 +493,12 @@ exception_handler_table:
 }
 </code></pre>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[handle_interrupt num, esp] --> B{"¿num &#x3C; 0x20?"}
+    A["handle_interrupt num, esp"] --> B{"¿num &#x3C; 0x20?"}
     B -->|Sí| C["Excepción: cli; hlt&#x3C;br/>(detener CPU)"]
     B -->|No| D[driver_manager_get_driver_for_irq]
     C --> D
     D --> E{"¿driver existe y&#x3C;br/>tiene handle_interrupt?"}
-    E -->|Sí| F[drv->handle_interrupt drv, esp]
+    E -->|Sí| F["drv->handle_interrupt drv, esp"]
     E -->|No| G[No hay handler]
     F --> H[EOI PIC maestro 0x20]
     G --> H
