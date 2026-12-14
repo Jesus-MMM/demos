@@ -213,12 +213,12 @@ El puerto serie se usa ampliamente en todo el kernel para depuración:
 
 ```mermaid
 graph TB
-    MAIN[main.c<br/>[KERNEL] Stage messages]
-    GDT[gdt.c<br/>[GDT] Descriptors filled]
-    KB[keyboard.c<br/>[KB] Keyboard activated]
-    MS[mouse.c<br/>[MS] Mouse activated]
-    PCI[pci.c<br/>[PCI] B:/D:/F:/V:/DEV:]
-    FS[fat32/fstest<br/>[FS] mount/read]
+    MAIN["main.c<br/>[KERNEL] Stage messages"]
+    GDT["gdt.c<br/>[GDT] Descriptors filled"]
+    KB["keyboard.c<br/>[KB] Keyboard activated"]
+    MS["mouse.c<br/>[MS] Mouse activated"]
+    PCI["pci.c<br/>[PCI] B:/D:/F:/V:/DEV:"]
+    FS["fat32/fstest<br/>[FS] mount/read"]
 
     MAIN --> DEB[Puerto serie COM1]
     GDT --> DEB

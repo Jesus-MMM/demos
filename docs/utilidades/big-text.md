@@ -44,7 +44,7 @@ void draw_big_char(const uint8_t (*glyph)[CHAR_W], uint16_t r0, uint16_t c0, uin
 flowchart TD
     A["draw_big_char(glyph, r0, c0, color)"] --> B["Recorrer filas 0..4"]
     B --> C["Recorrer columnas 0..4"]
-    C --> D{glyph[r][c] == 1 ?}
+    C --> D{"glyph[r][c] == 1 ?"}
     D -->|Sí| E["Encender píxel en r0+r, c0+c"]
     D -->|No| F["Seguir"]
     E --> F

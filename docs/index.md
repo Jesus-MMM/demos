@@ -50,7 +50,7 @@ graph TB
     subgraph Kernel
         MAIN[kernel_main<br/>Entry point C]
         GDT[GDT<br/>Descriptores de segmento]
-        PMM[PMM<br/>Memoria física (bitmap 4KB)]
+        PMM["PMM<br/>Memoria física (bitmap 4KB)"]
         IDT[IDT + PIC<br/>Manejo de interrupciones]
         DM[driver_manager<br/>Administrador de drivers]
         LOADER[loader.s<br/>Arranque Multiboot]
@@ -97,14 +97,14 @@ graph TB
 
 | Sección | Contenido |
 |---------|-----------|
-| [Introducción](/introduccion/) | Qué es DemOS, entorno de desarrollo, arquitectura general y flujo de ejecución |
-| [Kernel](/kernel/) | Loader, linker script, kernel principal, GDT, gestor de memoria física (PMM), interrupciones, administrador de drivers y librerías |
-| [Drivers](/drivers/) | VGA (texto y gráfico), teclado, mouse, puerto serie, temporizador, ATA/IDE y controlador PCI |
-| [Filesystem](/filesystem/) | Sistema de archivos VFS y driver FAT32 |
-| [GUI](/gui/) | Sistema de widgets, escritorio, ventanas y contexto gráfico |
-| [Utilidades](/utilidades/) | Decodificador PNG, glyphs grandes, splash y tipos base |
-| [Build](/build/) | Sistema de compilación con Makefile y generación de ISO/disco |
+| [Introducción](./introduccion/) | Qué es DemOS, entorno de desarrollo, arquitectura general y flujo de ejecución |
+| [Kernel](./kernel/) | Loader, linker script, kernel principal, GDT, gestor de memoria física (PMM), interrupciones, administrador de drivers y librerías |
+| [Drivers](./drivers/) | VGA (texto y gráfico), teclado, mouse, puerto serie, temporizador, ATA/IDE y controlador PCI |
+| [Filesystem](./filesystem/) | Sistema de archivos VFS y driver FAT32 |
+| [GUI](./gui/) | Sistema de widgets, escritorio, ventanas y contexto gráfico |
+| [Utilidades](./utilidades/) | Decodificador PNG, glyphs grandes, splash y tipos base |
+| [Build](./build/) | Sistema de compilación con Makefile y generación de ISO/disco |
 
 ## Empezar
 
-Consulta la [introducción](/introduccion/) para conocer el proyecto, o dirígete directamente al [entorno y herramientas](/introduccion/entorno-setup/) para compilar y ejecutar DemOS.
+Consulta la [introducción](./introduccion/) para conocer el proyecto, o dirígete directamente al [entorno y herramientas](./introduccion/entorno-setup/) para compilar y ejecutar DemOS.

@@ -44,17 +44,32 @@ jobs:
           mkdir -p site/templates
           git archive origin/gh-pages site/templates | tar -x -C site/
 
-      - name: Initialize md2site project
-        run: |
-          cd site
-          ../md2site init -o .
-          cd ..
+          # No ejecutar `md2site init` aquí: sobrescribe docs/index.md y mezcla
+          # la documentación de ejemplo del generador con la de DemOS.
+          test -f site/templates/layout.html
 
-      - name: Restore custom templates (overwrite md2site defaults)
+      - name: Fix Mermaid SVG parsing in custom template
         run: |
-          # Los templates ya están en site/templates/ desde gh-pages;
-          # md2site init no los sobrescribe si ya existen.
-          ls -la site/templates/
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("site/templates/js/main.js")
+          text = path.read_text()
+          # Mermaid genera HTML válido dentro de foreignObject (por ejemplo,
+          # <p>...</p> y <br>). Parsear el SVG como XML estricto provoca
+          # errores de etiquetas en navegadores y lectores de GitHub Pages.
+          replacement = '''    var doc = new DOMParser().parseFromString(String(str), "text/html");
+    var svg = doc.querySelector("svg");
+    if (!svg) throw new Error("Mermaid no produjo un SVG válido");'''
+          start = text.find("  function stringToSvg(str) {")
+          end = text.find("    var vb = svg.getAttribute(\"viewBox\");", start)
+          if start < 0 or end < 0:
+              raise SystemExit("No se encontró la función stringToSvg en la plantilla")
+          prefix = text[start:end]
+          marker = '    var vb = svg.getAttribute("viewBox");'
+          text = text[:start] + prefix.split("\n", 1)[0] + "\n" + replacement + "\n" + text[end:]
+          path.write_text(text)
+          PY
 
       - name: Configure md2site
         run: |
