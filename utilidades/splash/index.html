@@ -129,12 +129,12 @@
 <p>Muestra una animación de inicio con <strong>texto grande (5x5)</strong> y <strong>recuadros</strong> usando las funciones de <code>big_text.c</code>, avanzando por tiempo mediante <code>timer.c</code>.</p>
 <h2>Flujo de la animación</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[animate_splash] --> B[Limpiar pantalla en modo texto]
-    B --> C[Dibujar recuadro decorativo&#x3C;br/>draw_box]
-    C --> D[Dibujar caracteres grandes 'DemOS'&#x3C;br/>draw_big_char con glifos 5x5]
+    A["animate_splash"] --> B["Limpiar pantalla en modo texto"]
+    B --> C["Dibujar recuadro decorativo&#x3C;br/>draw_box"]
+    C --> D["Dibujar caracteres grandes 'DemOS'&#x3C;br/>draw_big_char con glifos 5x5"]
     D --> E["Animación: alternar colores /&#x3C;br/>parpadeo por tiempo (timer)"]
     E --> F["Esperar / pausa"]
-    F --> G[Terminar animación]</pre></div>
+    F --> G["Terminar animación"]</pre></div>
 <h2>Dependencias</h2>
 <table>
 <thead>

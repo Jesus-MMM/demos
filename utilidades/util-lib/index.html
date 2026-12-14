@@ -143,9 +143,9 @@
 </table>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
     A["strlen(str)"] --> B{str == NULL ?}
-    B -->|Sí| Z[Devolver -1]
-    B -->|No| C[Recorrer hasta '\0'&#x3C;br/>contando caracteres]
-    C --> D[Devolver longitud]</pre></div>
+    B -->|Sí| Z["Devolver -1"]
+    B -->|No| C["Recorrer hasta '\\0'&#x3C;br/>contando caracteres"]
+    C --> D["Devolver longitud"]</pre></div>
 <p>Se usa en varios módulos (VFS, serial, etc.) para evitar depender de la libc.</p>
 <h2>Dependencias</h2>
 <table>

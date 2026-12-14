@@ -335,29 +335,29 @@
 <li>Si <code>mount_point</code> no es NULL, llama a <code>vfs_mount()</code>.</li>
 </ol>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[fat32_mount fs, read, write, mount_point] --> B[ata_read_sectors sector 0&#x3C;br/>leer boot sector]
+    A["fat32_mount fs, read, write, mount_point"] --> B["ata_read_sectors sector 0&#x3C;br/>leer boot sector"]
     B --> C{Validar firma&#x3C;br/>0x55 0xAA?}
-    C -->|No| Z[Error: no es FAT32]
-    C -->|Sí| D[Parsee BPB]
+    C -->|No| Z["Error: no es FAT32"]
+    C -->|Sí| D["Parsee BPB"]
     D --> E["Calcular first_fat_sector&#x3C;br/>first_data_sector&#x3C;br/>cluster_size"]
-    E --> F[Inicializar vfs_ops_t]
+    E --> F["Inicializar vfs_ops_t"]
     F --> G{¿mount_point?}
-    G -->|Sí| H[vfs_mount mount_point]
-    G -->|No| I[Listo]
+    G -->|Sí| H["vfs_mount mount_point"]
+    G -->|No| I["Listo"]
     H --> I</pre></div>
 <h3><code>fat32_read_cluster()</code></h3>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart LR
     A["fat32_read_cluster&#x3C;br/>cluster, buffer"] --> B["Calcular sector del cluster:&#x3C;br/>first_data_sector + (cluster-2) × sectors_per_cluster"]
-    B --> C[ata_read_sectors]
+    B --> C["ata_read_sectors"]
     C --> D["Copiar datos al buffer"]</pre></div>
 <h3><code>fat32_next_cluster()</code> — seguir la cadena</h3>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A["fat32_next_cluster&#x3C;br/>current"] --> B[Calcular entrada FAT:&#x3C;br/>cluster × 4 bytes / 512]
-    B --> C[Leer sector de la FAT]
+    A["fat32_next_cluster&#x3C;br/>current"] --> B["Calcular entrada FAT:&#x3C;br/>cluster × 4 bytes / 512"]
+    B --> C["Leer sector de la FAT"]
     C --> D["Leer dword (32 bits)"]
     D --> E{¿valor >= FAT32_EOC?}
-    E -->|Sí| F[Retornar FAT32_EOC&#x3C;br/>fin de cadena]
-    E -->|No| G[Retornar siguiente cluster]</pre></div>
+    E -->|Sí| F["Retornar FAT32_EOC&#x3C;br/>fin de cadena"]
+    E -->|No| G["Retornar siguiente cluster"]</pre></div>
 <h2>Layout del disco demos.img</h2>
 <p>El disco virtual <code>demos.img</code> (32 MB) que genera el Makefile contiene:</p>
 <table>

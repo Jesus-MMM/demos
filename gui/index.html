@@ -146,11 +146,11 @@
     VGA --> SCREEN</pre></div>
 <h2>Flujo de dibujo por frame</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart LR
-    A[Cursor del ratón&#x3C;br/>actualizado] --> B[desktop_draw]
-    B --> C[graphic_context_blit_image&#x3C;br/>fondo persistente]
-    C --> D[composite_widget_draw&#x3C;br/>ventanas + hijos]
-    D --> E[Dibujar rectángulo cursor]
-    E --> F[graphic_context_flush&#x3C;br/>espera retrace + swap]</pre></div>
+    A["Cursor del ratón&#x3C;br/>actualizado"] --> B["desktop_draw"]
+    B --> C["graphic_context_blit_image&#x3C;br/>fondo persistente"]
+    C --> D["composite_widget_draw&#x3C;br/>ventanas + hijos"]
+    D --> E["Dibujar rectángulo cursor"]
+    E --> F["graphic_context_flush&#x3C;br/>espera retrace + swap"]</pre></div>
 <h2>Jerarquía de widgets</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">graph TB
     DESKTOP[desktop_t&#x3C;br/>composite raíz&#x3C;br/>pantalla completa]

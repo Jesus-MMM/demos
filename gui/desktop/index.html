@@ -142,17 +142,17 @@
 <pre><code class="language-c">void desktop_draw(desktop_t *desktop, graphic_context_t *gc);
 </code></pre>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[desktop_draw] --> B[componer fondo persistente&#x3C;br/>graphic_context_blit_image]
-    B --> C[composite_widget_draw&#x3C;br/>base raíz → ventanas e hijos]
+    A["desktop_draw"] --> B["componer fondo persistente&#x3C;br/>graphic_context_blit_image"]
+    B --> C["composite_widget_draw&#x3C;br/>base raíz → ventanas e hijos"]
     C --> D["Dibujar rectángulo del cursor&#x3C;br/>en mouse_x, mouse_y"]
-    D --> E[graphic_context_flush&#x3C;br/>espera retrace + swap]</pre></div>
+    D --> E["graphic_context_flush&#x3C;br/>espera retrace + swap"]</pre></div>
 <h2>Fondo del escritorio</h2>
 <pre><code class="language-c">void desktop_set_background(desktop_t *desktop, const uint8_t *pixels, uint32_t w, uint32_t h);
 </code></pre>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart LR
-    A[background_load_from_disk&#x3C;br/>lee /FONDO.PNG del disco] --> B[decodificar PNG]
-    B --> C[desktop_set_background]
-    C --> D[imagen indexada w*h&#x3C;br/>se parte del back buffer]</pre></div>
+    A["background_load_from_disk&#x3C;br/>lee /FONDO.PNG del disco"] --> B["decodificar PNG"]
+    B --> C["desktop_set_background"]
+    C --> D["imagen indexada w*h&#x3C;br/>se parte del back buffer"]</pre></div>
 <p>El fondo se copia al back buffer en cada frame (via <code>graphic_context_blit_image</code>), detrás de las ventanas. Al ser persistente, no se sobrescribe con el flujo de dibujo. Se espera una imagen indexada de <code>w*h</code> bytes.</p>
 <h2>Callbacks registrados en los drivers</h2>
 <p>El escritorio registra estos callbacks para recibir eventos de hardware:</p>
@@ -204,11 +204,11 @@
     MOUSEDRV --> MB
     KBDDRV --> KD
     KBDDRV --> KU
-    MM --> DISPATCH[Despacho a ventanas&#x3C;br/>composite_widget]
+    MM --> DISPATCH["Despacho a ventanas&#x3C;br/>composite_widget"]
     MB --> DISPATCH
     KD --> DISPATCH
     KU --> DISPATCH
-    DISPATCH --> DRAW[Redibujado]</pre></div>
+    DISPATCH --> DRAW["Redibujado"]</pre></div>
 <h2>Dependencias</h2>
 <table>
 <thead>

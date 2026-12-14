@@ -166,26 +166,26 @@
 <pre><code class="language-c">void window_draw(window_t *win, graphic_context_t *gc);
 </code></pre>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[window_draw] --> B[composite_widget_draw&#x3C;br/>base compuesta]
-    B --> C[Rellenar barra de título&#x3C;br/>en la parte superior]
-    C --> D[Componer rectángulo&#x3C;br/>etiqueta/título]
+    A["window_draw"] --> B["composite_widget_draw&#x3C;br/>base compuesta"]
+    B --> C["Rellenar barra de título&#x3C;br/>en la parte superior"]
+    C --> D["Componer rectángulo&#x3C;br/>etiqueta/título"]
     D --> E{¿label?}
-    E -->|Sí| F[Dibujar texto del título]
-    E -->|No| G[Sin título]</pre></div>
+    E -->|Sí| F["Dibujar texto del título"]
+    E -->|No| G["Sin título"]</pre></div>
 <h2>Arrastre de ventanas</h2>
 <p>Una ventana se arrastra cuando se pulsa con el <strong>botón izquierdo</strong> en su barra de título:</p>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[window_on_mouse_down&#x3C;br/>x, y, button] --> B{¿button == izquierdo?}
-    B -->|Sí| C[dragging = true&#x3C;br/>pide el foco]
-    B -->|No| D[No arrastrar]
-    C --> E[Fin del press]
+    A["window_on_mouse_down&#x3C;br/>x, y, button"] --> B{¿button == izquierdo?}
+    B -->|Sí| C["dragging = true&#x3C;br/>pide el foco"]
+    B -->|No| D["No arrastrar"]
+    C --> E["Fin del press"]
     D --> E
 
-    F[window_on_mouse_move&#x3C;br/>oldx, oldy, newx, newy] --> G{dragging?}
-    G -->|Sí| H[Desplazar ventana&#x3C;br/>según el delta del ratón]
-    G -->|No| I[Sin movimiento]
+    F["window_on_mouse_move&#x3C;br/>oldx, oldy, newx, newy"] --> G{dragging?}
+    G -->|Sí| H["Desplazar ventana&#x3C;br/>según el delta del ratón"]
+    G -->|No| I["Sin movimiento"]
 
-    J[window_on_mouse_up] --> K[dragging = false]</pre></div>
+    J["window_on_mouse_up"] --> K["dragging = false"]</pre></div>
 <h3>Funciones de arrastre</h3>
 <pre><code class="language-c">// Inicia el arrastre si se pulsa con el botón izquierdo; pide el foco.
 void window_on_mouse_down(window_t *win, int32_t x, int32_t y, uint8_t button);

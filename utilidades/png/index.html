@@ -205,13 +205,13 @@
 </table>
 <h2>Flujo de decodificación</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A["png_decode_indexed(file, ...)"] --> B[parsear firma y chunks&#x3C;br/>IHDR / PLTE / tRNS / IDAT / IEND]
-    B --> C[Validar tipo de color y bitdepth]
-    C --> D[Inflate: descomprimir flujo IDAT&#x3C;br/>implementación zlib propia]
-    D --> E[Reconstruir escaneo de filas&#x3C;br/>aplicar filtros Sub/Up/Average/Paeth]
-    E --> F[Para cada píxel:&#x3C;br/>convertir canal a índice de paleta VGA]
-    F --> G[Escribir en out_pixels]
-    G --> H[Devolver true y dimensiones]</pre></div>
+    A["png_decode_indexed(file, ...)"] --> B["parsear firma y chunks&#x3C;br/>IHDR / PLTE / tRNS / IDAT / IEND"]
+    B --> C["Validar tipo de color y bitdepth"]
+    C --> D["Inflate: descomprimir flujo IDAT&#x3C;br/>implementación zlib propia"]
+    D --> E["Reconstruir escaneo de filas&#x3C;br/>aplicar filtros Sub/Up/Average/Paeth"]
+    E --> F["Para cada píxel:&#x3C;br/>convertir canal a índice de paleta VGA"]
+    F --> G["Escribir en out_pixels"]
+    G --> H["Devolver true y dimensiones"]</pre></div>
 <h3>Paso a paso</h3>
 <ol>
 <li><strong>Parseo de chunks</strong>: se leen los chunks principales <code>IHDR</code> (dimensiones, bitdepth, tipo de color), <code>PLTE</code> (paleta), <code>tRNS</code> (transparencia), <code>IDAT</code> (datos comprimidos) e <code>IEND</code> (fin).</li>

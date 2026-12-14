@@ -127,20 +127,20 @@
 </ol>
 <h2>Flujo de la prueba</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TB
-    A[fs_test_run] --> B[vfs_init]
-    B --> C[fat32_mount via ata_read_sectors → /]
+    A["fs_test_run"] --> B["vfs_init"]
+    B --> C["fat32_mount via ata_read_sectors → /"]
     C --> D{¿Montaje OK?}
-    D -->|No| Z[Imprimir error]
-    D -->|Sí| E[Leer directorio raíz /]
-    E --> F[Buscar docs/]
-    F --> G[Leer directorio /docs]
-    G --> H[Leer /HELLO.TXT]
-    H --> I[Leer /docs/README.TXT]
-    I --> J[Intentar leer archivo inexistente]
+    D -->|No| Z["Imprimir error"]
+    D -->|Sí| E["Leer directorio raíz /"]
+    E --> F["Buscar docs/"]
+    F --> G["Leer directorio /docs"]
+    G --> H["Leer /HELLO.TXT"]
+    H --> I["Leer /docs/README.TXT"]
+    I --> J["Intentar leer archivo inexistente"]
     J --> K{¿Error correcto?}
-    K -->|Sí| L[Imprimir todas las pruebas OK]
-    K -->|No| M[Imprimir fallo]
-    Z --> END[Fin]
+    K -->|Sí| L["Imprimir todas las pruebas OK"]
+    K -->|No| M["Imprimir fallo"]
+    Z --> END["Fin"]
     L --> END
     M --> END</pre></div>
 <h2>Comportamiento al arrancar</h2>
@@ -162,11 +162,11 @@ README.TXT
 <p>Si algo falla, se imprime el punto exacto del error para facilitar la depuración.</p>
 <h2>Relación con el resto del sistema</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">graph LR
-    MAIN[kernel_main] --> FSTEST[fs_test_run]
-    FSTEST --> VFS[vfs_init / vfs_mount]
-    VFS --> FAT32[fat32_mount]
-    FAT32 --> ATA[ata_read_sectors]
-    ATA --> DISK[demos.img]</pre></div>
+    MAIN["kernel_main"] --> FSTEST["fs_test_run"]
+    FSTEST --> VFS["vfs_init / vfs_mount"]
+    VFS --> FAT32["fat32_mount"]
+    FAT32 --> ATA["ata_read_sectors"]
+    ATA --> DISK["demos.img"]</pre></div>
 <blockquote>
 <p><strong>Nota</strong>: <code>fs_test_run()</code> se ejecuta <strong>antes</strong> del cambio al modo gráfico, por lo que puede usar el puerto serie sin interferir con la pantalla.</p>
 </blockquote></article>

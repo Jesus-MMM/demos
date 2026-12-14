@@ -356,12 +356,12 @@ void vga_read_palette(uint8_t (*dac)[3]);
 <p>Lee las 256 entradas de la paleta. Se usa para convertir los colores de una imagen PNG a índices de la paleta VGA activa.</p>
 <h2>Uso en el kernel</h2>
 <div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
-    A[kernel_main] --> B["vga_set_mode 320,200,8"]
-    B --> C[vga_fill_rectangle fondo]
-    C --> D[background_load_from_disk&#x3C;br/>PNG → background_pixels]
-    D --> E[desktop_draw - dibuja en back buffer]
-    E --> F[graphic_context_flush&#x3C;br/>back buffer → VGA framebuffer]
-    F --> G[Pantalla 320x200]</pre></div>
+    A["kernel_main"] --> B["vga_set_mode 320,200,8"]
+    B --> C["vga_fill_rectangle fondo"]
+    C --> D["background_load_from_disk&#x3C;br/>PNG → background_pixels"]
+    D --> E["desktop_draw - dibuja en back buffer"]
+    E --> F["graphic_context_flush&#x3C;br/>back buffer → VGA framebuffer"]
+    F --> G["Pantalla 320x200"]</pre></div>
 <p>El kernel cambia del modo texto (splash) al modo gráfico antes de crear el escritorio.</p></article>
     </main>
   </div>
