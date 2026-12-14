@@ -1,9 +1,11 @@
-/* png.c - Herramienta del kernel para decodificar imagenes PNG,
+/* png.c - Herramienta del kernel para decodificar imágenes PNG,
    Implementa DEFLATE (RFC 1951) y zlib (RFC 1950) desde cero, los
-   filtros de PNG y la conversion de cada pixel a un indice de la paleta VGA
+   filtros de PNG y la conversión de cada píxel a un índice de la paleta VGA
    activa. */
 
 #include "util/png.h"
+#include "kernel/pmm.h"
+#include "drivers/serial.h"
 #define MAXBITS 15
 
 /* ----------------------------- lector de bits ----------------------------- */
@@ -12,8 +14,8 @@ typedef struct {
     const uint8_t *data;
     uint32_t size;
     uint32_t pos;
-    uint32_t bitbuf; /* proximo bit en el bit 0 (LSB-first, como deflate) */
-    uint32_t bitcnt; /* bits validos en bitbuf */
+    uint32_t bitbuf; /* próximo bit en el bit 0 (LSB-first, como deflate) */
+    uint32_t bitcnt; /* bits válidos en bitbuf */
 } BR;
 
 static void br_fill(BR *b)
@@ -432,7 +434,7 @@ static uint8_t lut_pixel(const uint8_t *lut, uint8_t r, uint8_t g, uint8_t b)
 /* ----------------------------- lectura de png ----------------------------- */
 
 static const uint8_t SIG[8] = {137, 80, 78, 71, 13, 10, 26, 10};
-static uint8_t raw_scratch[PNG_RAW_MAX]; /* output inflado: rows + byte de filtro */
+static uint8_t *raw_scratch = NULL; /* salida inflada: rows + byte de filtro, asignado por PMM */
 
 bool png_decode_indexed(const uint8_t *file, uint32_t file_size, const uint8_t (*dac)[3], // NOLINT(readability-function-cognitive-complexity)
                         uint8_t *out_pixels, uint32_t out_capacity, uint32_t *out_w,
@@ -514,7 +516,17 @@ bool png_decode_indexed(const uint8_t *file, uint32_t file_size, const uint8_t (
         return -8;
     }
 
-    OUT raw = {raw_scratch, 0, (uint32_t)sizeof(raw_scratch)};
+    OUT raw = {raw_scratch, 0, (uint32_t)PNG_RAW_MAX};
+    if (raw_scratch == NULL) {
+        raw_scratch = (uint8_t *)pmm_alloc_blocks(64); /* 256 KB, cubre PNG_RAW_MAX */
+        if (raw_scratch == NULL) {
+            serial_write_string(COM1_BASE_ADDRESS, "[PNG] No hay memoria para raw_scratch\n", 38);
+            return -14;
+        }
+        raw.data = raw_scratch;
+        raw.size = 0;
+        raw.cap = (uint32_t)PNG_RAW_MAX;
+    }
     uint32_t consumed = 0;
     if (inflate(idat, idatn, &raw, &consumed)) {
         return -9;

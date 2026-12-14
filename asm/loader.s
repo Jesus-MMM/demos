@@ -17,7 +17,11 @@ align 4
 section .text
 loader:
     mov esp, kernel_stack + KERNEL_STACK_SIZE
+    ; GRUB pasa en EBX la direccion fisica de la estructura Multiboot.
+    ; Se la pasamos como primer argumento a kernel_main (convencion C).
+    push ebx
     call kernel_main
+    add esp, 4
 .hang:
     jmp .hang
 
