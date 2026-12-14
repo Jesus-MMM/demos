@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Gestor de memoria física (PMM) · DemOs Documentacion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="/demos/" class="brand">
+          <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="32" height="32" role="img" aria-label="M2W app icon">
+    <defs>
+      <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1E293B"/>
+        <stop offset="55%" stop-color="#0F172A"/>
+        <stop offset="100%" stop-color="#020617"/>
+      </linearGradient>
+      <linearGradient id="sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+        <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      </linearGradient>
+      <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F8FAFC"/>
+        <stop offset="100%" stop-color="#CBD5E1"/>
+      </linearGradient>
+      <linearGradient id="accent2" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#60A5FA"/>
+        <stop offset="100%" stop-color="#3B82F6"/>
+      </linearGradient>
+      <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+        <feOffset dx="0" dy="4" result="offsetblur"/>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="0.45"/>
+        </feComponentTransfer>
+        <feMerge>
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <clipPath id="iconClip">
+        <rect x="0" y="0" width="512" height="512" rx="112" ry="112"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#iconClip)">
+      <rect x="0" y="0" width="512" height="512" fill="url(#bgGrad)"/>
+      <rect x="0" y="0" width="512" height="512" fill="url(#sheen)"/>
+      <circle cx="420" cy="100" r="160" fill="#3B82F6" opacity="0.05"/>
+      <circle cx="80" cy="430" r="140" fill="#FFFFFF" opacity="0.03"/>
+      <circle cx="256" cy="256" r="210" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.06"/>
+    </g>
+    <rect x="1.5" y="1.5" width="509" height="509" rx="110.5" ry="110.5" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.08"/>
+    <g filter="url(#textShadow)" text-anchor="middle">
+      <text x="150" y="332" font-family="'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="190" font-weight="800" letter-spacing="-6" fill="url(#textGrad)">M</text>
+      <text x="262" y="332" font-family="'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="190" font-weight="800" letter-spacing="-6" fill="url(#accent2)">2</text>
+      <text x="378" y="332" font-family="'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="190" font-weight="800" letter-spacing="-6" fill="url(#textGrad)">W</text>
+    </g>
+  </svg>
+          <span class="brand-text">DemOs Documentacion</span>
+        </a>
+      </div>
+  
+      <div class="header-search">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="navSearch" placeholder="Search docs..." aria-label="Search documentation" autocomplete="off" />
+          <kbd class="search-kbd">/</kbd>
+        </div>
+      </div>
+  
+      <div class="header-right">
+        <a href="https://github.com/Jesus-MMM/markdown-to-website" class="header-icon-link" aria-label="GitHub repository" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar"><nav class="nav" id="docsNav" aria-label="Documentation navigation">
+  <div class="nav-search-mobile">
+    <div class="search-box">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="navSearchMobile" placeholder="Search docs..." aria-label="Search documentation" autocomplete="off" />
+    </div>
+  </div>
+  <div class="nav-scroll" id="navScroll">
+    <ul class="nav-menu"><li class="section"><a href="/demos/">Bienvenido</a></li><li class="has-children"><a href="/demos/introduccion/" class="section">Introducción</a><ul><li><a href="/demos/introduccion/introduccion/">Introducción a DemOS</a></li><li><a href="/demos/introduccion/entorno-setup/">Entorno y herramientas</a></li><li><a href="/demos/introduccion/arquitectura/">Arquitectura general</a></li><li><a href="/demos/introduccion/flujo-ejecucion/">Flujo de ejecución</a></li></ul></li><li class="has-children"><a href="/demos/kernel/" class="active section">Kernel</a><ul><li><a href="/demos/kernel/loader-ensamblador/">Loader en ensamblador</a></li><li><a href="/demos/kernel/linker-script/">Script de enlace</a></li><li><a href="/demos/kernel/kernel-principal/">Kernel principal</a></li><li><a href="/demos/kernel/gdt/">GDT</a></li><li class="active"><a href="/demos/kernel/pmm/">Gestor de memoria física (PMM)</a></li><li><a href="/demos/kernel/interrupts/">Sistema de interrupciones</a></li><li><a href="/demos/kernel/driver-manager/">Administrador de drivers</a></li><li><a href="/demos/kernel/librerias/">Librerías del sistema</a></li></ul></li><li class="has-children"><a href="/demos/drivers/" class="section">Drivers</a><ul><li><a href="/demos/drivers/vga-framebuffer/">VGA modo texto</a></li><li><a href="/demos/drivers/vga-grafico/">VGA modo gráfico</a></li><li><a href="/demos/drivers/keyboard/">Driver de teclado</a></li><li><a href="/demos/drivers/mouse/">Driver de mouse</a></li><li><a href="/demos/drivers/serial/">Puerto serie</a></li><li><a href="/demos/drivers/timer/">Temporizador</a></li><li><a href="/demos/drivers/ata/">Disco ATA/IDE</a></li><li><a href="/demos/drivers/pci/">PCI</a></li></ul></li><li class="has-children"><a href="/demos/inicio/" class="section">Inicio</a><ul><li><a href="/demos/inicio/instalacion/">Requisitos e instalación</a></li><li><a href="/demos/inicio/inicio-rapido/">Inicio rápido</a></li></ul></li><li class="has-children"><a href="/demos/guias/" class="section">Guías</a><ul><li><a href="/demos/guias/crear-tema/">Crear y personalizar un tema</a></li></ul></li><li class="has-children"><a href="/demos/filesystem/" class="section">Filesystem</a><ul><li><a href="/demos/filesystem/vfs/">VFS</a></li><li><a href="/demos/filesystem/fat32/">FAT32</a></li><li><a href="/demos/filesystem/fstest/">Pruebas del filesystem</a></li></ul></li><li class="has-children"><a href="/demos/referencia/" class="section">Referencia</a><ul><li><a href="/demos/referencia/cli/">Comandos CLI</a></li><li><a href="/demos/referencia/configuracion/">Configuración</a></li><li><a href="/demos/referencia/plantillas/">Plantillas</a></li><li><a href="/demos/referencia/estructura-markdown/">Estructura de los Markdown</a></li><li><a href="/demos/referencia/diagramas/">Diagramas</a></li></ul></li><li class="has-children"><a href="/demos/gui/" class="section">GUI</a><ul><li><a href="/demos/gui/overview/">GUI: ventanas y escritorio</a></li><li><a href="/demos/gui/widget/">Sistema de widgets</a></li><li><a href="/demos/gui/desktop/">Escritorio</a></li><li><a href="/demos/gui/window/">Ventanas</a></li><li><a href="/demos/gui/graphic-context/">Contexto gráfico</a></li></ul></li><li><a href="/demos/faq/">Preguntas frecuentes</a></li><li class="has-children"><a href="/demos/utilidades/" class="section">Utilidades</a><ul><li><a href="/demos/utilidades/png/">Decodificador PNG</a></li><li><a href="/demos/utilidades/big-text/">Texto grande</a></li><li><a href="/demos/utilidades/splash/">Splash</a></li><li><a href="/demos/utilidades/util-lib/">Utilidades varias</a></li><li><a href="/demos/utilidades/types-asm/">Tipos y E/S</a></li></ul></li><li class="has-children"><a href="/demos/build/" class="section">Build</a><ul><li><a href="/demos/build/makefile/">Makefile</a></li></ul></li></ul>
+  </div>
+  <div class="nav-empty" id="navEmpty" hidden>
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <p>No results found</p>
+  </div>
+</nav>
+</aside>
+    <main class="content">
+      <article><h1>Gestor de memoria física (PMM) (<code>include/kernel/pmm.h</code> / <code>src/kernel/pmm.c</code>)</h1>
+<h2>Propósito</h2>
+<p>El <strong>gestor de memoria física (PMM)</strong> es el módulo responsable de llevar el control de qué bloques de memoria física están libres y cuáles están en uso. DemOS no usa paginación (está deshabilitada en esta etapa), por lo que las <strong>direcciones virtuales son iguales a las físicas</strong>.</p>
+<p>El PMM divide el espacio de direcciones físicas en <strong>bloques de 4 KB</strong> (el mismo tamaño que una página de memoria cuando se habilite paginación en el futuro) y usa un <strong>bitmap de bits</strong> para saber si cada bloque está libre (bit 0) o reservado (bit 1).</p>
+<h2>Por qué DemOS necesita un PMM</h2>
+<p>Sin un gestor de memoria:</p>
+<ol>
+<li>No hay forma de saber qué áreas de RAM están ocupadas por el kernel, el bitmap, los drivers o los buffers de video</li>
+<li>Cualquier asignación podría sobrescribir datos críticos (IVT, BDA, código del kernel)</li>
+<li>No hay forma de liberar memoria después de usarla</li>
+<li>Los buffers grandes (fondo de pantalla, back buffer, raw de PNG) no tienen un lugar seguro donde residir</li>
+</ol>
+<h2>Diseño del PMM</h2>
+<h3>Bloques de memoria</h3>
+<p>Cada bloque tiene un tamaño fijo de <strong>4 KB</strong> (4096 bytes), igual al tamaño de una página x86. Esto simplifica la asignación y prepara el terreno para la paginación futura.</p>
+<pre><code class="language-c">#define PMM_BLOCK_SIZE 4096      // 4 KB por bloque
+#define PMM_BLOCKS_PER_BYTE 8    // 8 bloques representados por un byte del bitmap
+#define PMM_BLOCK_ALIGN PMM_BLOCK_SIZE
+</code></pre>
+<h3>Bitmap de bits</h3>
+<p>Un bit por bloque: <code>0 = libre</code>, <code>1 = usado/reservado</code>. El bitmap se almacena como un arreglo de <code>uint32_t</code>, donde cada entero representa 32 bloques.</p>
+<pre><code>Bitmap: [ uint32_t[0] | uint32_t[1] | uint32_t[2] | ... ]
+         |__32 bits__|__32 bits__|__32 bits__|
+
+Bloque 0: bit 0 de uint32_t[0]
+Bloque 1: bit 1 de uint32_t[0]
+...
+Bloque 31: bit 31 de uint32_t[0]
+Bloque 32: bit 0 de uint32_t[1]
+</code></pre>
+<h3>Variables globales</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Tipo</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>g_pmm_memory_size_kb</code></td>
+<td><code>uint32_t</code></td>
+<td>Tamaño total de RAM en KB (desde la BIOS/bootloader)</td>
+</tr>
+<tr>
+<td><code>g_pmm_used_blocks</code></td>
+<td><code>uint32_t</code></td>
+<td>Número de bloques actualmente en uso</td>
+</tr>
+<tr>
+<td><code>g_pmm_max_blocks</code></td>
+<td><code>uint32_t</code></td>
+<td>Número máximo de bloques disponibles (total de RAM / 4 KB)</td>
+</tr>
+<tr>
+<td><code>g_pmm_bitmap</code></td>
+<td><code>uint32_t *</code></td>
+<td>Puntero al bitmap de memoria</td>
+</tr>
+</tbody>
+</table>
+<h3>Constantes</h3>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PMM_BLOCK_SIZE</code></td>
+<td><code>4096</code></td>
+<td>Tamaño de cada bloque (4 KB)</td>
+</tr>
+<tr>
+<td><code>PMM_BLOCKS_PER_BYTE</code></td>
+<td><code>8</code></td>
+<td>Bloques por byte del bitmap</td>
+</tr>
+<tr>
+<td><code>PMM_BLOCK_ALIGN</code></td>
+<td><code>4096</code></td>
+<td>Alineación de bloques</td>
+</tr>
+</tbody>
+</table>
+<h2>Flujo de inicialización</h2>
+<div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
+    A[GRUB pasa puntero Multiboot en EBX] --> B[loader.s: push ebx → kernel_main]
+    B --> C[kernel_main lee memoryHi del bootinfo]
+    C --> D[pmm_init(mem_size_kb, bitmap_addr)]
+    D --> E["Toda la memoria marcada como usada&#x3C;br/>(bitmap a 0xFF)"]
+    E --> F[pmm_init_region(2 MB, RAM_total - 2 MB)]
+    F --> G["Liberar memoria usable desde 2 MB en adelante"]
+    G --> H[Asignar buffers grandes por PMM:&#x3C;br/>background_pixels, vga_palette, back_buffer, raw_scratch]</pre></div>
+<h3><code>pmm_init()</code> — Inicialización del gestor</h3>
+<pre><code class="language-c">void pmm_init(uint32_t mem_size_kb, physical_addr bitmap)
+</code></pre>
+<ol>
+<li>Guarda el tamaño de memoria en KB (<code>g_pmm_memory_size_kb</code>)</li>
+<li>Guarda el puntero al bitmap (<code>g_pmm_bitmap</code>)</li>
+<li>Calcula el número máximo de bloques: <code>mem_size_kb * 1024 / 4096</code></li>
+<li>Marca <strong>toda la memoria como usada</strong> (llena el bitmap con <code>0xFF</code>)</li>
+<li>Esto es intencional: por defecto nada es confiable hasta que el kernel libere regiones válidas</li>
+</ol>
+<h3><code>pmm_init_region()</code> — Liberar una región de memoria</h3>
+<pre><code class="language-c">void pmm_init_region(physical_addr base, uint32_t size)
+</code></pre>
+<p>Marca como libres los bloques que cubren el rango <code>[base, base + size)</code>. El kernel lo usa para decirle al PMM qué regiones de la RAM son seguras para usar, según el mapa de memoria de la BIOS.</p>
+<blockquote>
+<p><strong>Nota</strong>: El bloque 0 (primeros 4 KB, direcciones <code>0x00000000</code>–<code>0x00000FFF</code>) <strong>siempre queda marcado como usado</strong>. Esto evita que <code>pmm_alloc_block()</code> retorne <code>NULL</code> (0) como dirección válida, y protege la <strong>IVT</strong> (Interrupt Vector Table) y la <strong>BDA</strong> (BIOS Data Area) de los primeros 64 KB.</p>
+</blockquote>
+<h2>Funciones públicas</h2>
+<h3>Asignación</h3>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pmm_alloc_block()</code></td>
+<td>Asigna <strong>un</strong> bloque libre de 4 KB. Retorna la dirección física o <code>NULL</code></td>
+</tr>
+<tr>
+<td><code>pmm_alloc_blocks(count)</code></td>
+<td>Asigna <strong>count</strong> bloques <strong>consecutivos</strong>. Retorna la primera dirección o <code>NULL</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Liberación</h3>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pmm_free_block(p)</code></td>
+<td>Libera un bloque previamente asignado</td>
+</tr>
+<tr>
+<td><code>pmm_free_blocks(p, count)</code></td>
+<td>Libera una secuencia de bloques consecutivos</td>
+</tr>
+</tbody>
+</table>
+<h3>Consultas</h3>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pmm_get_block_count()</code></td>
+<td>Retorna <code>g_pmm_max_blocks</code></td>
+</tr>
+<tr>
+<td><code>pmm_get_memory_size()</code></td>
+<td>Retorna <code>g_pmm_memory_size_kb</code></td>
+</tr>
+<tr>
+<td><code>pmm_get_used_block_count()</code></td>
+<td>Retorna <code>g_pmm_used_blocks</code></td>
+</tr>
+<tr>
+<td><code>pmm_get_free_block_count()</code></td>
+<td>Retorna bloques libres (<code>max - used</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3>Operaciones del bitmap (avanzado/depuración)</h3>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pmm_bitmap_set(bit)</code></td>
+<td>Marca el bit como usado (1)</td>
+</tr>
+<tr>
+<td><code>pmm_bitmap_unset(bit)</code></td>
+<td>Marca el bit como libre (0)</td>
+</tr>
+<tr>
+<td><code>pmm_bitmap_test(bit)</code></td>
+<td>Retorna distinto de 0 si el bit está usado</td>
+</tr>
+<tr>
+<td><code>pmm_bitmap_first_free()</code></td>
+<td>Retorna el índice del primer bit libre, o -1</td>
+</tr>
+</tbody>
+</table>
+<h2>Integración en el kernel</h2>
+<p>El PMM se usa para asignar los buffers grandes del sistema, evitando variables estáticas masivas en <code>.bss</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Buffer</th>
+<th>Tamaño</th>
+<th>Bloques PMM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/kernel/main.c</code></td>
+<td><code>background_pixels</code></td>
+<td>64 KB</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>src/kernel/main.c</code></td>
+<td><code>vga_palette</code></td>
+<td>4 KB</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>src/kernel/main.c</code></td>
+<td><code>file_data</code> (temporal PNG)</td>
+<td>40 KB</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>src/gui/graphic_context.c</code></td>
+<td><code>back_buffer</code></td>
+<td>64 KB</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>src/util/png.c</code></td>
+<td><code>raw_scratch</code></td>
+<td>256 KB</td>
+<td>64</td>
+</tr>
+</tbody>
+</table>
+<h3>Ejemplo: asignación de <code>background_pixels</code></h3>
+<pre><code class="language-c">background_pixels = (uint8_t *)pmm_alloc_blocks(16); /* 64 KB */
+vga_palette       = (uint8_t (*)[3])pmm_alloc_blocks(1); /* 4 KB */
+</code></pre>
+<h3>Ejemplo: asignación de <code>back_buffer</code> (gráfico)</h3>
+<pre><code class="language-c">if (back_buffer == NULL) {
+    back_buffer = (uint8_t *)pmm_alloc_blocks(16); /* 64 KB */
+}
+</code></pre>
+<h3>Ejemplo: asignación de <code>raw_scratch</code> (PNG)</h3>
+<pre><code class="language-c">if (raw_scratch == NULL) {
+    raw_scratch = (uint8_t *)pmm_alloc_blocks(64); /* 256 KB */
+}
+</code></pre>
+<h2>Diagrama del flujo de asignación</h2>
+<div class="diagram diagram-mermaid"><pre class="mermaid">flowchart TD
+    A[pmm_alloc_block] --> B[¿Hay bloques libres?]
+    B -->|No| C[Retorna NULL]
+    B -->|Sí| D[pmm_bitmap_first_free()]
+    D --> E[Buscar bit a 0 en bitmap]
+    E --> F[pmm_bitmap_set(frame)]
+    F --> G[Marcar bloque como usado]
+    G --> H[g_pmm_used_blocks++]
+    H --> I[Retornar frame * 4096]
+
+    J[pmm_alloc_blocks(count)] --> K[Buscar count bits consecutivos a 0]
+    K --> L[¿Encontrados?]
+    L -->|No| M[Retorna NULL]
+    L -->|Sí| N[Marcar todos como usados]
+    N --> O[Retornar start_frame * 4096]</pre></div>
+<h2>Paso de información de memoria desde GRUB</h2>
+<p><code>asm/loader.s</code> recibe el puntero a la estructura Multiboot en el registro <strong>EBX</strong> (proporcionado por GRUB) y lo pasa como primer argumento a <code>kernel_main()</code>:</p>
+<pre><code class="language-nasm">loader:
+    mov esp, kernel_stack + KERNEL_STACK_SIZE
+    push ebx          ; puntero a multiboot_info
+    call kernel_main
+    add esp, 4
+</code></pre>
+<p>En <code>kernel_main(void *bootinfo)</code> se lee el campo <code>memoryHi</code> (KB de memoria extendida desde 1 MB) y se inicializa el PMM:</p>
+<pre><code class="language-c">if (mbi != 0 &#x26;&#x26; (mbi->flags &#x26; 0x1U)) {
+    mem_size_kb = mbi->memoryHi;
+}
+pmm_init(mem_size_kb, (physical_addr)pmm_bitmap);
+</code></pre>
+<h2>Limitaciones actuales</h2>
+<ol>
+<li><strong>Sin paginación</strong>: las direcciones son físicas directas. Cuando se añada paginación, el PMM seguirá gestionando marcos físicos, pero se necesitará un gestor de memoria virtual encima.</li>
+<li><strong>Bitmap estático</strong>: <code>pmm_bitmap</code> tiene 64 KB, suficiente para gestionar hasta ~2 GB de RAM. Para más memoria haría falta un bitmap más grande o multinivel.</li>
+<li><strong>Sin desfragmentación</strong>: <code>pmm_alloc_blocks</code> busca bloques consecutivos libres; si la memoria está fragmentada, puede fallar aunque haya bloques sueltos libres.</li>
+</ol></article>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="18" height="18" role="img" aria-label="M2W app icon">
+    <defs>
+      <linearGradient id="bgGradF" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1E293B"/>
+        <stop offset="55%" stop-color="#0F172A"/>
+        <stop offset="100%" stop-color="#020617"/>
+      </linearGradient>
+      <linearGradient id="sheenF" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+        <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      </linearGradient>
+      <linearGradient id="textGradF" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F8FAFC"/>
+        <stop offset="100%" stop-color="#CBD5E1"/>
+      </linearGradient>
+      <linearGradient id="accent2F" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#60A5FA"/>
+        <stop offset="100%" stop-color="#3B82F6"/>
+      </linearGradient>
+      <filter id="textShadowF" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+        <feOffset dx="0" dy="4" result="offsetblur"/>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="0.45"/>
+        </feComponentTransfer>
+        <feMerge>
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <clipPath id="iconClipF">
+        <rect x="0" y="0" width="512" height="512" rx="112" ry="112"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#iconClipF)">
+      <rect x="0" y="0" width="512" height="512" fill="url(#bgGradF)"/>
+      <rect x="0" y="0" width="512" height="512" fill="url(#sheenF)"/>
+      <circle cx="420" cy="100" r="160" fill="#3B82F6" opacity="0.05"/>
+      <circle cx="80" cy="430" r="140" fill="#FFFFFF" opacity="0.03"/>
+      <circle cx="256" cy="256" r="210" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.06"/>
+    </g>
+    <rect x="1.5" y="1.5" width="509" height="509" rx="110.5" ry="110.5" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.08"/>
+    <g filter="url(#textShadowF)" text-anchor="middle">
+      <text x="150" y="332" font-family="'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="190" font-weight="800" letter-spacing="-6" fill="url(#textGradF)">M</text>
+      <text x="262" y="332" font-family="'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="190" font-weight="800" letter-spacing="-6" fill="url(#accent2F)">2</text>
+      <text x="378" y="332" font-family="'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="190" font-weight="800" letter-spacing="-6" fill="url(#textGradF)">W</text>
+    </g>
+  </svg>
+        <span>DemOs Documentacion</span>
+      </div>
+      <nav class="footer-links">
+        <a href="/demos/">Docs</a>
+        <a href="https://github.com/Jesus-MMM/markdown-to-website" target="_blank" rel="noopener">GitHub</a>
+        <a href="/demos/license">License</a>
+      </nav>
+      <p class="footer-copy">&copy; <span id="footerYear">2025</span> DemOs Documentacion. Built with docs.</p>
+    </div>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>

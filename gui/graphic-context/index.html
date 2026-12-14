@@ -107,7 +107,7 @@
     </div>
   </div>
   <div class="nav-scroll" id="navScroll">
-    <ul class="nav-menu"><li class="section"><a href="/demos/">Bienvenido</a></li><li class="has-children"><a href="/demos/introduccion/" class="section">Introducción</a><ul><li><a href="/demos/introduccion/introduccion/">Introducción a DemOS</a></li><li><a href="/demos/introduccion/entorno-setup/">Entorno y herramientas</a></li><li><a href="/demos/introduccion/arquitectura/">Arquitectura general</a></li><li><a href="/demos/introduccion/flujo-ejecucion/">Flujo de ejecución</a></li></ul></li><li class="has-children"><a href="/demos/kernel/" class="section">Kernel</a><ul><li><a href="/demos/kernel/loader-ensamblador/">Loader en ensamblador</a></li><li><a href="/demos/kernel/linker-script/">Script de enlace</a></li><li><a href="/demos/kernel/kernel-principal/">Kernel principal</a></li><li><a href="/demos/kernel/gdt/">GDT</a></li><li><a href="/demos/kernel/interrupts/">Sistema de interrupciones</a></li><li><a href="/demos/kernel/driver-manager/">Administrador de drivers</a></li><li><a href="/demos/kernel/librerias/">Librerías del sistema</a></li></ul></li><li class="has-children"><a href="/demos/drivers/" class="section">Drivers</a><ul><li><a href="/demos/drivers/vga-framebuffer/">VGA modo texto</a></li><li><a href="/demos/drivers/vga-grafico/">VGA modo gráfico</a></li><li><a href="/demos/drivers/keyboard/">Driver de teclado</a></li><li><a href="/demos/drivers/mouse/">Driver de mouse</a></li><li><a href="/demos/drivers/serial/">Puerto serie</a></li><li><a href="/demos/drivers/timer/">Temporizador</a></li><li><a href="/demos/drivers/ata/">Disco ATA/IDE</a></li><li><a href="/demos/drivers/pci/">PCI</a></li></ul></li><li class="has-children"><a href="/demos/inicio/" class="section">Inicio</a><ul><li><a href="/demos/inicio/instalacion/">Requisitos e instalación</a></li><li><a href="/demos/inicio/inicio-rapido/">Inicio rápido</a></li></ul></li><li class="has-children"><a href="/demos/guias/" class="section">Guías</a><ul><li><a href="/demos/guias/crear-tema/">Crear y personalizar un tema</a></li></ul></li><li class="has-children"><a href="/demos/filesystem/" class="section">Filesystem</a><ul><li><a href="/demos/filesystem/vfs/">VFS</a></li><li><a href="/demos/filesystem/fat32/">FAT32</a></li><li><a href="/demos/filesystem/fstest/">Pruebas del filesystem</a></li></ul></li><li class="has-children"><a href="/demos/referencia/" class="section">Referencia</a><ul><li><a href="/demos/referencia/cli/">Comandos CLI</a></li><li><a href="/demos/referencia/configuracion/">Configuración</a></li><li><a href="/demos/referencia/plantillas/">Plantillas</a></li><li><a href="/demos/referencia/estructura-markdown/">Estructura de los Markdown</a></li><li><a href="/demos/referencia/diagramas/">Diagramas</a></li></ul></li><li class="has-children"><a href="/demos/gui/" class="active section">GUI</a><ul><li><a href="/demos/gui/overview/">GUI: ventanas y escritorio</a></li><li><a href="/demos/gui/widget/">Sistema de widgets</a></li><li><a href="/demos/gui/desktop/">Escritorio</a></li><li><a href="/demos/gui/window/">Ventanas</a></li><li class="active"><a href="/demos/gui/graphic-context/">Contexto gráfico</a></li></ul></li><li><a href="/demos/faq/">Preguntas frecuentes</a></li><li class="has-children"><a href="/demos/utilidades/" class="section">Utilidades</a><ul><li><a href="/demos/utilidades/png/">Decodificador PNG</a></li><li><a href="/demos/utilidades/big-text/">Texto grande</a></li><li><a href="/demos/utilidades/splash/">Splash</a></li><li><a href="/demos/utilidades/util-lib/">Utilidades varias</a></li><li><a href="/demos/utilidades/types-asm/">Tipos y E/S</a></li></ul></li><li class="has-children"><a href="/demos/build/" class="section">Build</a><ul><li><a href="/demos/build/makefile/">Makefile</a></li></ul></li></ul>
+    <ul class="nav-menu"><li class="section"><a href="/demos/">Bienvenido</a></li><li class="has-children"><a href="/demos/introduccion/" class="section">Introducción</a><ul><li><a href="/demos/introduccion/introduccion/">Introducción a DemOS</a></li><li><a href="/demos/introduccion/entorno-setup/">Entorno y herramientas</a></li><li><a href="/demos/introduccion/arquitectura/">Arquitectura general</a></li><li><a href="/demos/introduccion/flujo-ejecucion/">Flujo de ejecución</a></li></ul></li><li class="has-children"><a href="/demos/kernel/" class="section">Kernel</a><ul><li><a href="/demos/kernel/loader-ensamblador/">Loader en ensamblador</a></li><li><a href="/demos/kernel/linker-script/">Script de enlace</a></li><li><a href="/demos/kernel/kernel-principal/">Kernel principal</a></li><li><a href="/demos/kernel/gdt/">GDT</a></li><li><a href="/demos/kernel/pmm/">Gestor de memoria física (PMM)</a></li><li><a href="/demos/kernel/interrupts/">Sistema de interrupciones</a></li><li><a href="/demos/kernel/driver-manager/">Administrador de drivers</a></li><li><a href="/demos/kernel/librerias/">Librerías del sistema</a></li></ul></li><li class="has-children"><a href="/demos/drivers/" class="section">Drivers</a><ul><li><a href="/demos/drivers/vga-framebuffer/">VGA modo texto</a></li><li><a href="/demos/drivers/vga-grafico/">VGA modo gráfico</a></li><li><a href="/demos/drivers/keyboard/">Driver de teclado</a></li><li><a href="/demos/drivers/mouse/">Driver de mouse</a></li><li><a href="/demos/drivers/serial/">Puerto serie</a></li><li><a href="/demos/drivers/timer/">Temporizador</a></li><li><a href="/demos/drivers/ata/">Disco ATA/IDE</a></li><li><a href="/demos/drivers/pci/">PCI</a></li></ul></li><li class="has-children"><a href="/demos/inicio/" class="section">Inicio</a><ul><li><a href="/demos/inicio/instalacion/">Requisitos e instalación</a></li><li><a href="/demos/inicio/inicio-rapido/">Inicio rápido</a></li></ul></li><li class="has-children"><a href="/demos/guias/" class="section">Guías</a><ul><li><a href="/demos/guias/crear-tema/">Crear y personalizar un tema</a></li></ul></li><li class="has-children"><a href="/demos/filesystem/" class="section">Filesystem</a><ul><li><a href="/demos/filesystem/vfs/">VFS</a></li><li><a href="/demos/filesystem/fat32/">FAT32</a></li><li><a href="/demos/filesystem/fstest/">Pruebas del filesystem</a></li></ul></li><li class="has-children"><a href="/demos/referencia/" class="section">Referencia</a><ul><li><a href="/demos/referencia/cli/">Comandos CLI</a></li><li><a href="/demos/referencia/configuracion/">Configuración</a></li><li><a href="/demos/referencia/plantillas/">Plantillas</a></li><li><a href="/demos/referencia/estructura-markdown/">Estructura de los Markdown</a></li><li><a href="/demos/referencia/diagramas/">Diagramas</a></li></ul></li><li class="has-children"><a href="/demos/gui/" class="active section">GUI</a><ul><li><a href="/demos/gui/overview/">GUI: ventanas y escritorio</a></li><li><a href="/demos/gui/widget/">Sistema de widgets</a></li><li><a href="/demos/gui/desktop/">Escritorio</a></li><li><a href="/demos/gui/window/">Ventanas</a></li><li class="active"><a href="/demos/gui/graphic-context/">Contexto gráfico</a></li></ul></li><li><a href="/demos/faq/">Preguntas frecuentes</a></li><li class="has-children"><a href="/demos/utilidades/" class="section">Utilidades</a><ul><li><a href="/demos/utilidades/png/">Decodificador PNG</a></li><li><a href="/demos/utilidades/big-text/">Texto grande</a></li><li><a href="/demos/utilidades/splash/">Splash</a></li><li><a href="/demos/utilidades/util-lib/">Utilidades varias</a></li><li><a href="/demos/utilidades/types-asm/">Tipos y E/S</a></li></ul></li><li class="has-children"><a href="/demos/build/" class="section">Build</a><ul><li><a href="/demos/build/makefile/">Makefile</a></li></ul></li></ul>
   </div>
   <div class="nav-empty" id="navEmpty" hidden>
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -116,7 +116,7 @@
 </nav>
 </aside>
     <main class="content">
-      <article><h1>Contexto gráfico (<code>include/graphic_context.h</code> / <code>src/graphic_context.c</code>)</h1>
+      <article><h1>Contexto gráfico (<code>include/graphic_context.h</code> / <code>src/gui/graphic_context.c</code>)</h1>
 <h2>Qué es</h2>
 <p>El <strong>contexto gráfico</strong> (<code>graphic_context_t</code>) es una capa de abstracción sobre el driver VGA (modo 13h) que permite dibujar sin acoplarse al hardware. El sistema de widgets dibuja únicamente a través de esta interfaz.</p>
 <h2><code>graphic_context_t</code></h2>
@@ -178,6 +178,19 @@
     A -->|graphic_context_flush&#x3C;br/>espera retrace vertical| B</pre></div>
 <h3><code>graphic_context_put_pixel</code> / <code>fill_rectangle</code></h3>
 <p>Dibujan sobre el <strong>back buffer</strong> del driver VGA (memoria intermedia), no directamente sobre la SRAM de video.</p>
+<p>El back buffer se asigna dinámicamente mediante el <strong>PMM</strong> (<code>pmm_alloc_blocks(16)</code> = 64 KB) en <code>graphic_context_init()</code>, evitando un array estático grande en <code>.bss</code>.</p>
+<pre><code class="language-c">static uint8_t *back_buffer = NULL;  // Asignado por PMM en graphic_context_init()
+
+void graphic_context_init(graphic_context_t *gc)
+{
+    gc->put_pixel = default_put_pixel;
+    gc->fill_rectangle = default_fill_rectangle;
+
+    if (back_buffer == NULL) {
+        back_buffer = (uint8_t *)pmm_alloc_blocks(16); /* 64 KB */
+    }
+}
+</code></pre>
 <h3><code>graphic_context_blit_image</code></h3>
 <pre><code class="language-c">void graphic_context_blit_image(graphic_context_t *gc, uint32_t x, uint32_t y,
                                 uint32_t w, uint32_t h, const uint8_t *pixels);
@@ -230,6 +243,14 @@
 <tr>
 <td><code>drivers/vga.h</code></td>
 <td>Handlers de dibujo por defecto (put_pixel, fill_rectangle)</td>
+</tr>
+<tr>
+<td><code>drivers/serial.h</code></td>
+<td>Mensajes de error por puerto serie</td>
+</tr>
+<tr>
+<td><code>kernel/pmm.h</code></td>
+<td>Asignación del back buffer mediante <code>pmm_alloc_blocks()</code></td>
 </tr>
 <tr>
 <td><code>types.h</code></td>
